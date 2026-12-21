@@ -1,0 +1,20 @@
+# Godot 4 generated files
+.godot/
+.import/
+*.translation
+
+# Local environment and secrets
+.env
+.env.local
+
+# Exported builds and Steam dev files
+build/
+export/
+exports/
+steam_appid.txt
+
+# OS and temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
