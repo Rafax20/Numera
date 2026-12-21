@@ -286,6 +286,7 @@ Cada banda vive aislada en su propia carpeta (`res://data/curriculum/bands/<band
 2. **Submodos de práctica:** `solo` (únicamente el `topic_id` elegido) o `acumulativo` (el tema elegido más sus prerrequisitos dentro de la misma banda).
 3. **Prueba Diagnóstica de Prerrequisitos (`PrerequisiteValidator` en `core/services/`):** al elegir un tema cuyos `prerequisites` aún no hayan sido validados en esa banda, presenta **1 pregunta sencilla (`difficulty == 0`, estrictamente de la banda activa)** por cada prerrequisito en orden. Si aprueba todas, registra el desbloqueo en `PersistenceService` y entra al tablero; si falla, muestra la respuesta correcta, pista, audio de ánimo y dos acciones: **"Repasar [tema fallado]"** (redirige a ese tema en modo `solo`) o **"Reintentar"**.
 4. **Sin emojis crudos ni voz online obligatoria:** la interfaz usa iconos propios y las locuciones del nuevo tutor se empaquetan localmente en `res://assets/audio/voices/` (100% offline; declarar audio pre-generado por IA en Steamworks si se usa ElevenLabs u otro sintetizador).
+5. **Sincronización sin discrepancias en multijugador online:** todos los clientes reciben los bancos JSON vía actualizaciones gratuitas de SteamPipe y validan al unirse al Lobby la huella criptográfica corta `curriculum_fingerprint` (SHA-256 de `bands.json` + bancos de banda). En cada ronda el **Host tiene autoridad**: elige/genera las preguntas usando `match_seed` determinístico (`QuestionGenerator` / `ContentRepository.get_deterministic_round`) o envía el payload ligero (~1 KB) a los rivales, asegurando idénticas preguntas y orden. En modo asimétrico (ej. adulto `band_4` vs niño `band_1`), cada jugador recibe una semilla determinística para su propia banda.
 
 ### 4.2 Contrato `MinigameBase`, `MinigameContext` y `MinigameResult`
 
@@ -303,6 +304,8 @@ var target_hits: int = 3
 var max_lives: int = 3
 var questions: Array[QuestionData] = []
 var theme_id: String = "default"
+var match_seed: int = 0
+var player_id: String = "default"
 ```
 
 ```gdscript
@@ -328,6 +331,8 @@ var hits: int = 0
 var mistakes: int = 0
 var elapsed_sec: float = 0.0
 var attempts: Array[AttemptRecord] = []
+var match_seed: int = 0
+var player_id: String = "default"
 ```
 
 ```gdscript
@@ -442,7 +447,7 @@ No inicies una fase hasta cumplir los criterios de aceptación (*Done*) de la an
 - **Criterio de aceptación:** Se puede jugar inmediatamente en perfil local (sin login), cambiar volumen de los 4 buses, elegir resolución/pantalla completa, seleccionar **banda (`level_band`) + tema + submodo (`solo`/`acumulativo`) + prueba diagnóstica de prerrequisitos**, y todo funciona sin internet y con `MOUSE_FILTER_IGNORE` en textos de botones.
 
 ### Fase 4 — Tablero Interactivo 2.5D Data-Driven y Examen Final
-- **Objetivo:** Construir el bucle central del juego leyendo `BoardDefinition` (Mundo 1: Valle Prehistórico / Dinosaurios en diorama 3D estilizado + HUD 2D).
+- **Objetivo:** Construir el bucle central del juego leyendo `BoardDefinition` (Mundo 1: Valle Prehistórico / Dinosaurios en diorama 3D estilizado + HUD 2D), estructurado sobre una lista `players: Array` (1 a 4 fichas; 1 jugador = `players.size() == 1`) para habilitar el Modo Fiesta sin reescribir el tablero.
 - **Archivos clave:** `data/boards/world_01_dino_valley.json`, `features/board/*`.
 - **Criterio de aceptación:** Dado 3D animado/físico con audio, avance sobre `Path3D` (`PathFollow3D`), cámara suave siguiendo la ficha, bifurcación obligatoria con atajo, tutorial guiado de primera visita persistido por perfil, Examen Final de 5 preguntas en interfaz 2D nítida con **resumen visual real de aciertos/errores** y reanudación fiel tras cerrar/abrir el juego.
 
@@ -465,6 +470,13 @@ No inicies una fase hasta cumplir los criterios de aceptación (*Done*) de la an
 - **Objetivo:** Cerrar calidad de producto y automatizar builds reproducibles.
 - **Archivos clave:** `export_presets.cfg`, pruebas E2E en `tests/`, checklist de accesibilidad, opcional `.github/workflows/deploy.yml` con nombres de archivo exactos sensibles a mayúsculas.
 - **Criterio de aceptación:** Partida completa superable offline de inicio a fin (incluyendo atajo, examen aprobado/reprobado, tienda, logros y cierre/reapertura), cero errores en consola, compilación limpia para Windows (y Linux/Web si aplica).
+
+### Fase 8B — Modo Fiesta Multijugador (Local 2–4 jugadores + Online Steam Lobbies)
+- **Objetivo:** Agregar competencia estilo *Mario Party* aprovechando los contratos `match_seed`, `player_id` y la lista `players[]` del tablero 2.5D.
+- **Alcance:**
+  - **Local (1 PC + *Steam Remote Play Together*):** 2 a 4 fichas por turnos en el tablero y competencia de velocidad/precisión en minijuegos (podio con monedas extra). Permite juego asimétrico justo (ej. adulto en `band_4` vs niño en `band_1`).
+  - **Online P2P gratuito con GodotSteam:** *Steam Lobbies* + *Steam Networking Sockets* (relay gratuito de Valve sin servidores dedicados), verificación obligatoria de `curriculum_fingerprint` al entrar a la sala y rondas autoritativas dictadas por el Host con `match_seed`.
+- **Criterio de aceptación:** Dos jugadores (local u online en entorno de prueba Steam) ven exactamente las mismas preguntas en el mismo orden, comparan tiempos de resolución y actualizan el podio sin desincronización.
 
 ### Fase 9 — Publicación Comercial en Steam (Checklist)
 1. **Integración técnica opcional con Steamworks:** Integrar **GodotSteam** para logros (`steam_api_name` desde `catalog.json`), Steam Cloud (respaldando `user://saves/`) y Steam Overlay. Mantener `steam_appid.txt` solo en entorno de desarrollo.

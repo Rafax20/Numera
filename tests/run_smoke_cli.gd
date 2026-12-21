@@ -1,14 +1,28 @@
 extends SceneTree
 
-## Runner CLI opcional: godot --headless --script res://tests/run_smoke_cli.gd
+## Runner CLI de pruebas automatizadas:
+## godot --headless --path . --script res://tests/run_smoke_cli.gd
 
 
 func _initialize() -> void:
-	var report := TestPhase1Smoke.run_all()
-	var details: Array = report.get("details", [])
-	for line in details:
-		print(str(line))
-	var passed := int(report.get("passed", 0))
-	var failed := int(report.get("failed", 0))
-	print("Resultado Phase 1 Smoke: %d PASS, %d FAIL" % [passed, failed])
-	quit(0 if failed == 0 else 1)
+	var total_passed: int = 0
+	var total_failed: int = 0
+
+	var suites: Array[Dictionary] = [
+		{"name": "Phase 1 Smoke", "report": TestPhase1Smoke.run_all()},
+		{"name": "Phase 2 ContentRepository", "report": TestContentRepository.run_all()},
+		{"name": "Phase 2 AdaptiveEngine", "report": TestAdaptiveEngine.run_all()},
+	]
+
+	for suite: Dictionary in suites:
+		print("=== %s ===" % str(suite.get("name", "")))
+		var rep: Dictionary = suite.get("report", {}) as Dictionary
+		var details: Variant = rep.get("details", [])
+		if details is Array:
+			for line: Variant in (details as Array):
+				print(str(line))
+		total_passed += int(rep.get("passed", 0))
+		total_failed += int(rep.get("failed", 0))
+
+	print("=== TOTAL: %d PASS, %d FAIL ===" % [total_passed, total_failed])
+	quit(0 if total_failed == 0 else 1)

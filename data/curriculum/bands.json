@@ -1,0 +1,40 @@
+{
+  "curriculum_version": "1.0.0",
+  "bands": [
+    {
+      "band_id": "band_1",
+      "display_name": "Nivel 1 - Fundamentos",
+      "grade_equiv": 1,
+      "question_file": "res://data/curriculum/bands/band_1/questions.json",
+      "prerequisite_band": "",
+      "adaptive_thresholds": {
+        "fast_threshold_sec": 7.0,
+        "slow_threshold_sec": 15.0,
+        "max_consecutive_errors": 2
+      },
+      "topics": [
+        { "topic_id": "suma", "label": "Suma", "prerequisites": [] },
+        { "topic_id": "resta", "label": "Resta", "prerequisites": ["suma"] }
+      ]
+    },
+    {
+      "band_id": "band_4",
+      "display_name": "Nivel 4 - Dominio Completo",
+      "grade_equiv": 4,
+      "question_file": "res://data/curriculum/bands/band_4/questions.json",
+      "prerequisite_band": "",
+      "adaptive_thresholds": {
+        "fast_threshold_sec": 5.0,
+        "slow_threshold_sec": 11.0,
+        "max_consecutive_errors": 2
+      },
+      "topics": [
+        { "topic_id": "suma", "label": "Suma", "prerequisites": [] },
+        { "topic_id": "resta", "label": "Resta", "prerequisites": ["suma"] },
+        { "topic_id": "multiplicacion", "label": "Multiplicacion", "prerequisites": ["suma", "resta"] },
+        { "topic_id": "division", "label": "Division", "prerequisites": ["suma", "resta", "multiplicacion"] },
+        { "topic_id": "regla_de_tres", "label": "Regla de Tres", "prerequisites": ["suma", "resta", "multiplicacion", "division"] }
+      ]
+    }
+  ]
+}

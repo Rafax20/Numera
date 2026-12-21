@@ -11,6 +11,7 @@ var _bands_by_id: Dictionary = {}
 var _band_order: Array[String] = []
 var _active_band_id: String = ""
 var _active_questions: Array[QuestionData] = []
+var _curriculum_fingerprint: String = ""
 
 
 func _ready() -> void:
@@ -41,8 +42,13 @@ func load_bands_catalog(path: String = BANDS_CATALOG_PATH) -> bool:
 		_bands_by_id[band.band_id] = band
 		_band_order.append(band.band_id)
 
+	_curriculum_fingerprint = QuestionGenerator.compute_curriculum_fingerprint(path)
 	bands_loaded.emit(_band_order.duplicate())
 	return not _band_order.is_empty()
+
+
+func get_curriculum_fingerprint() -> String:
+	return _curriculum_fingerprint
 
 
 func get_bands() -> Array[BandDefinition]:
@@ -112,6 +118,36 @@ func get_questions(
 			continue
 		result.append(q)
 	return result
+
+
+func get_deterministic_round(
+	topic_ids: Array[String],
+	difficulty: int,
+	count: int,
+	seed_value: int,
+	allow_generated_fallback: bool = true
+) -> Array[QuestionData]:
+	var pool: Array[QuestionData] = get_questions(topic_ids, difficulty)
+	var shuffled: Array[QuestionData] = QuestionGenerator.shuffle_deterministic(pool, seed_value)
+	var round_list: Array[QuestionData] = []
+	var take_count: int = mini(count, shuffled.size())
+	for i: int in range(take_count):
+		round_list.append(shuffled[i])
+
+	if round_list.size() < count and allow_generated_fallback:
+		var missing: int = count - round_list.size()
+		var gen_topic: String = topic_ids[0] if not topic_ids.is_empty() else "suma"
+		var gen_band: String = _active_band_id if not _active_band_id.is_empty() else "band_1"
+		var generated: Array[QuestionData] = QuestionGenerator.generate_batch(
+			gen_band,
+			gen_topic,
+			maxi(0, difficulty),
+			missing,
+			seed_value + 7919
+		)
+		for gq: QuestionData in generated:
+			round_list.append(gq)
+	return round_list
 
 
 static func validate_raw_questions(raw_list: Array, expected_band: String = "") -> Dictionary:

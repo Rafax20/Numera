@@ -4,8 +4,8 @@
 > Referencia maestra: [RECETA_DESARROLLO.md](RECETA_DESARROLLO.md) | Reglas para IA: [AGENTS.md](AGENTS.md)
 
 ## Estado actual
-- **Fase activa:** `Fase 2 — Currículo v1 y Motor Adaptativo`
-- **Estado general:** Fases 0 y 1 completadas y verificadas en Godot 4.8-stable (headless CLI: 0 errores de compilación/arranque, smoke tests PASS). Lista para iniciar Fase 2.
+- **Fase activa:** `Fase 3 — Menú Principal, Perfiles, Ajustes y Selector de Bandas/Temas`
+- **Estado general:** Fases 0, 1 y 2 completadas y verificadas en Godot 4.8-stable headless CLI (`33 PASS, 0 FAIL`: 102 preguntas originales validadas matemáticamente, aislamiento por bandas, generador determinístico por semilla + huella SHA-256 y motor adaptativo). Lista para iniciar Fase 3.
 - **Última actualización:** 2026-12-21
 - **Versión activa de Godot:** Godot 4.8-stable (rama Godot 4.x estable, actualizable de forma continua según ADR-003)
 
@@ -30,13 +30,14 @@
 
 - [x] **Fase 0 — Identidad, Diseño y Setup Limpio** *(Completada: ficha cerrada con `Numera`, `Mia`, álbum de dinosaurios y fósiles, 2.5D Híbrido, esqueleto Godot 4.x y primer commit limpio)*
 - [x] **Fase 1 — Núcleo Arquitectónico y Navegación** *(Completada y verificada por CLI headless en Godot 4.8-stable: 0 errores de arranque y smoke tests PASS)*
-- [ ] **Fase 2 — Currículo v1 y Motor Adaptativo** *(Siguiente)*
-- [ ] **Fase 3 — Menú Principal, Perfiles, Ajustes y Selector de Bandas/Temas**
+- [x] **Fase 2 — Currículo v1 y Motor Adaptativo** *(Completada y verificada por CLI headless en Godot 4.8-stable: 102 preguntas originales exactas en `band_1`/`band_4`, `QuestionGenerator` determinístico, huella SHA-256 y `33 PASS, 0 FAIL`)*
+- [ ] **Fase 3 — Menú Principal, Perfiles, Ajustes y Selector de Bandas/Temas** *(Siguiente)*
 - [ ] **Fase 4 — Tablero Interactivo 2.5D Data-Driven y Examen Final**
 - [ ] **Fase 5 — Framework `MinigameBase` y los 7 Minijuegos**
 - [ ] **Fase 6 — Metajuego: Monedas, Álbum Lazy-Loaded y Logros**
 - [ ] **Fase 7 — Módulos Pedagógicos Avanzados**
 - [ ] **Fase 8 — Pulido, Pruebas End-to-End y Exportación PC (+ Web opcional)**
+- [ ] **Fase 8B — Modo Fiesta Multijugador (Local 2-4 jugadores + Online Steam Lobbies)**
 - [ ] **Fase 9 — Publicación Comercial en Steam**
 
 ---
@@ -118,3 +119,9 @@
 - **Estado:** Aprobado
 - **Contexto:** Se busca alto atractivo visual en Steam con temática de dinosaurios para todas las edades sin sacrificar la legibilidad matemática ni multiplicar el tiempo de modelado 3D de un juego 3D completo.
 - **Decisión:** El tablero principal (`features/board/`) se construye como diorama 3D *low-poly* estilizado (`Path3D`, `Camera3D` inclinada, iluminación cálida y dado 3D, con modelos `.glb` en `res://assets/models_3d/`), mientras los menús, la pizarra, el examen final y los minijuegos usan UI/escenas 2D limpias (con opción de añadir micro-escenas 3D vía `SubViewport` en el futuro sin cambiar `MinigameBase`).
+
+### ADR-009 — Bancos locales con huella criptográfica, generador por semilla y Modo Fiesta (Local + Steam Lobbies)
+- **Fecha:** 2026-12-21
+- **Estado:** Aprobado
+- **Contexto:** Se quiere mantener compatibilidad 100% offline en Steam/Steam Deck sin pagar servidores ni Supabase, y al mismo tiempo preparar un Modo Fiesta estilo *Mario Party* (local y online) sin discrepancias entre jugadores.
+- **Decisión:** Los bancos viven localmente en JSON y se actualizan vía parches gratuitos de SteamPipe. `QuestionGenerator` añade generación determinística por semilla (`match_seed`) y una huella SHA-256 corta (`curriculum_fingerprint`) para validar versiones al entrar a un Lobby. El tablero se diseña desde Fase 4 sobre `players[]` (1 a 4) y los contratos `MinigameContext`/`MinigameResult` incluyen `match_seed` y `player_id`. El multijugador online P2P gratuito (*Steam Lobbies* + *Steam Networking Sockets* vía GodotSteam) se implementa en **Fase 8B** con rondas autoritativas por Host.

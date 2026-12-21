@@ -39,15 +39,25 @@ func _refresh_autoload_status() -> void:
 
 
 func _on_run_tests_pressed() -> void:
-	var report := TestPhase1Smoke.run_all(AudioManager, PersistenceService)
-	var details: Array = report.get("details", [])
+	var suites: Array[Dictionary] = [
+		{"name": "Phase 1 Smoke", "report": TestPhase1Smoke.run_all(AudioManager, PersistenceService)},
+		{"name": "Phase 2 ContentRepository", "report": TestContentRepository.run_all()},
+		{"name": "Phase 2 AdaptiveEngine", "report": TestAdaptiveEngine.run_all()},
+	]
 	var lines: Array[String] = []
-	for item in details:
-		lines.append(str(item))
-	var passed := int(report.get("passed", 0))
-	var failed := int(report.get("failed", 0))
+	var total_passed: int = 0
+	var total_failed: int = 0
+	for suite: Dictionary in suites:
+		lines.append("=== " + str(suite.get("name", "")) + " ===")
+		var report: Dictionary = suite.get("report", {}) as Dictionary
+		var details: Variant = report.get("details", [])
+		if details is Array:
+			for item: Variant in (details as Array):
+				lines.append(str(item))
+		total_passed += int(report.get("passed", 0))
+		total_failed += int(report.get("failed", 0))
 	lines.append("")
-	lines.append("Resumen: %d PASS, %d FAIL" % [passed, failed])
+	lines.append("Resumen total: %d PASS, %d FAIL" % [total_passed, total_failed])
 	if test_output != null:
 		test_output.text = "\n".join(lines)
 
