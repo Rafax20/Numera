@@ -12,6 +12,7 @@ config_version=5
 
 config/name="Numera"
 config/description="Videojuego interactivo de matematicas y agilidad mental para todas las edades."
+run/main_scene="res://features/menu/boot_smoke.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -19,6 +20,16 @@ config/icon="res://icon.svg"
 
 general/output_latency=30
 general/output_latency.web=50
+
+[autoload]
+
+AppConfig="*res://core/autoloads/app_config.gd"
+SessionManager="*res://core/autoloads/session_manager.gd"
+ContentRepository="*res://core/autoloads/content_repository.gd"
+AdaptiveEngine="*res://core/autoloads/adaptive_engine.gd"
+PersistenceService="*res://core/autoloads/persistence_service.gd"
+AudioManager="*res://core/autoloads/audio_manager.gd"
+SceneRouter="*res://core/autoloads/scene_router.gd"
 
 [display]
 

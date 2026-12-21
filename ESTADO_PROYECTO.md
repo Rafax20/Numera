@@ -5,7 +5,7 @@
 
 ## Estado actual
 - **Fase activa:** `Fase 1 — Núcleo Arquitectónico y Navegación`
-- **Estado general:** Fase 0 completada (Ficha de Identidad cerrada: **Numera**, **Mia**, **Dinosaurios y fósiles**, **2.5D Híbrido**; esqueleto Godot 4.x y primer commit Git listos). Lista para iniciar Fase 1.
+- **Estado general:** Fase 0 completada. **Fase 1 implementada** (modelos tipados, servicios puros, 7 autoloads < 250 líneas, tema global, pantalla de carga asíncrona y smoke test offline). Pendiente validar ejecución visual en Godot local y conectar GitHub `Rafax20/Numera`.
 - **Última actualización:** 2026-12-21
 - **Versión activa de Godot:** Godot 4.6 (rama Godot 4.x estable, actualizable de forma continua según ADR-003)
 
@@ -29,7 +29,7 @@
 ## Checklist Maestro de Fases
 
 - [x] **Fase 0 — Identidad, Diseño y Setup Limpio** *(Completada: ficha cerrada con `Numera`, `Mia`, álbum de dinosaurios y fósiles, 2.5D Híbrido, esqueleto Godot 4.x y primer commit limpio)*
-- [ ] **Fase 1 — Núcleo Arquitectónico y Navegación** *(Siguiente)*
+- [ ] **Fase 1 — Núcleo Arquitectónico y Navegación** *(Implementada en código y smoke test offline; pendiente abrir y pulsar Play en Godot local para cerrar criterio de arranque)*
 - [ ] **Fase 2 — Currículo v1 y Motor Adaptativo**
 - [ ] **Fase 3 — Menú Principal, Perfiles, Ajustes y Selector de Bandas/Temas**
 - [ ] **Fase 4 — Tablero Interactivo 2.5D Data-Driven y Examen Final**
@@ -45,13 +45,13 @@
 
 | # | Autoload | Ruta | Estado |
 |---|---|---|---|
-| 1 | `AppConfig` | `res://core/autoloads/app_config.gd` | Pendiente |
-| 2 | `SessionManager` | `res://core/autoloads/session_manager.gd` | Pendiente |
-| 3 | `ContentRepository` | `res://core/autoloads/content_repository.gd` | Pendiente |
-| 4 | `AdaptiveEngine` | `res://core/autoloads/adaptive_engine.gd` | Pendiente |
-| 5 | `PersistenceService` | `res://core/autoloads/persistence_service.gd` | Pendiente |
-| 6 | `AudioManager` | `res://core/autoloads/audio_manager.gd` | Pendiente |
-| 7 | `SceneRouter` | `res://core/autoloads/scene_router.gd` | Pendiente |
+| 1 | `AppConfig` | `res://core/autoloads/app_config.gd` | Implementado |
+| 2 | `SessionManager` | `res://core/autoloads/session_manager.gd` | Implementado |
+| 3 | `ContentRepository` | `res://core/autoloads/content_repository.gd` | Implementado |
+| 4 | `AdaptiveEngine` | `res://core/autoloads/adaptive_engine.gd` | Implementado |
+| 5 | `PersistenceService` | `res://core/autoloads/persistence_service.gd` | Implementado |
+| 6 | `AudioManager` | `res://core/autoloads/audio_manager.gd` | Implementado |
+| 7 | `SceneRouter` | `res://core/autoloads/scene_router.gd` | Implementado |
 
 ---
 
