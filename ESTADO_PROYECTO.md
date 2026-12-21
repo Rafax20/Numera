@@ -4,10 +4,10 @@
 > Referencia maestra: [RECETA_DESARROLLO.md](RECETA_DESARROLLO.md) | Reglas para IA: [AGENTS.md](AGENTS.md)
 
 ## Estado actual
-- **Fase activa:** `Fase 1 — Núcleo Arquitectónico y Navegación`
-- **Estado general:** Fase 0 completada. **Fase 1 implementada** (modelos tipados, servicios puros, 7 autoloads < 250 líneas, tema global, pantalla de carga asíncrona y smoke test offline). Pendiente validar ejecución visual en Godot local y conectar GitHub `Rafax20/Numera`.
+- **Fase activa:** `Fase 2 — Currículo v1 y Motor Adaptativo`
+- **Estado general:** Fases 0 y 1 completadas y verificadas en Godot 4.8-stable (headless CLI: 0 errores de compilación/arranque, smoke tests PASS). Lista para iniciar Fase 2.
 - **Última actualización:** 2026-12-21
-- **Versión activa de Godot:** Godot 4.6 (rama Godot 4.x estable, actualizable de forma continua según ADR-003)
+- **Versión activa de Godot:** Godot 4.8-stable (rama Godot 4.x estable, actualizable de forma continua según ADR-003)
 
 ---
 
@@ -29,8 +29,8 @@
 ## Checklist Maestro de Fases
 
 - [x] **Fase 0 — Identidad, Diseño y Setup Limpio** *(Completada: ficha cerrada con `Numera`, `Mia`, álbum de dinosaurios y fósiles, 2.5D Híbrido, esqueleto Godot 4.x y primer commit limpio)*
-- [ ] **Fase 1 — Núcleo Arquitectónico y Navegación** *(Implementada en código y smoke test offline; pendiente abrir y pulsar Play en Godot local para cerrar criterio de arranque)*
-- [ ] **Fase 2 — Currículo v1 y Motor Adaptativo**
+- [x] **Fase 1 — Núcleo Arquitectónico y Navegación** *(Completada y verificada por CLI headless en Godot 4.8-stable: 0 errores de arranque y smoke tests PASS)*
+- [ ] **Fase 2 — Currículo v1 y Motor Adaptativo** *(Siguiente)*
 - [ ] **Fase 3 — Menú Principal, Perfiles, Ajustes y Selector de Bandas/Temas**
 - [ ] **Fase 4 — Tablero Interactivo 2.5D Data-Driven y Examen Final**
 - [ ] **Fase 5 — Framework `MinigameBase` y los 7 Minijuegos**

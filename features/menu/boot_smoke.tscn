@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://drkdrku8p7bc2"]
 
 [ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="1_theme"]
-[ext_resource type="Script" path="res://features/menu/boot_smoke.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://c8n8yvxg35lnd" path="res://features/menu/boot_smoke.gd" id="2_script"]
 
-[node name="BootSmoke" type="Control"]
+[node name="BootSmoke" type="Control" unique_id=1026870474]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_vertical = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=2043459181]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +23,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.07451, 0.164706, 0.141176, 1)
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1991404710]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,41 +35,41 @@ theme_override_constants/margin_top = 44
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 44
 
-[node name="Card" type="PanelContainer" parent="Margin"]
+[node name="Card" type="PanelContainer" parent="Margin" unique_id=266097119]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="Margin/Card"]
+[node name="VBox" type="VBoxContainer" parent="Margin/Card" unique_id=1768559352]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Title" type="Label" parent="Margin/Card/VBox"]
+[node name="Title" type="Label" parent="Margin/Card/VBox" unique_id=1715088294]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Numera - Nucleo Fase 1 (Offline)"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Margin/Card/VBox"]
+[node name="Subtitle" type="Label" parent="Margin/Card/VBox" unique_id=1782503653]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.898039, 0.662745, 0.235294, 1)
 theme_override_font_sizes/font_size = 16
 text = "Verificacion de los 7 autoloads, persistencia atomica, audio y carga asincrona"
 horizontal_alignment = 1
 
-[node name="AutoloadsStatus" type="RichTextLabel" parent="Margin/Card/VBox"]
+[node name="AutoloadsStatus" type="RichTextLabel" parent="Margin/Card/VBox" unique_id=2026350856]
 custom_minimum_size = Vector2(0, 175)
 layout_mode = 2
 mouse_filter = 2
 fit_content = true
 
-[node name="VolumeRow" type="HBoxContainer" parent="Margin/Card/VBox"]
+[node name="VolumeRow" type="HBoxContainer" parent="Margin/Card/VBox" unique_id=1267425545]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="VolumeLabel" type="Label" parent="Margin/Card/VBox/VolumeRow"]
+[node name="VolumeLabel" type="Label" parent="Margin/Card/VBox/VolumeRow" unique_id=1190459005]
 layout_mode = 2
 text = "Volumen Master:"
 
-[node name="MasterSlider" type="HSlider" parent="Margin/Card/VBox/VolumeRow"]
+[node name="MasterSlider" type="HSlider" parent="Margin/Card/VBox/VolumeRow" unique_id=464331411]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -78,26 +78,26 @@ max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="VolumeValue" type="Label" parent="Margin/Card/VBox/VolumeRow"]
+[node name="VolumeValue" type="Label" parent="Margin/Card/VBox/VolumeRow" unique_id=341687158]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 text = "100%"
 horizontal_alignment = 2
 
-[node name="ButtonsRow" type="HBoxContainer" parent="Margin/Card/VBox"]
+[node name="ButtonsRow" type="HBoxContainer" parent="Margin/Card/VBox" unique_id=1737123890]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="RunTestsButton" type="Button" parent="Margin/Card/VBox/ButtonsRow"]
+[node name="RunTestsButton" type="Button" parent="Margin/Card/VBox/ButtonsRow" unique_id=1761874852]
 layout_mode = 2
 text = "Ejecutar Smoke Test Offline"
 
-[node name="TestLoadingButton" type="Button" parent="Margin/Card/VBox/ButtonsRow"]
+[node name="TestLoadingButton" type="Button" parent="Margin/Card/VBox/ButtonsRow" unique_id=386530295]
 layout_mode = 2
 text = "Probar Pantalla de Carga"
 
-[node name="TestOutput" type="RichTextLabel" parent="Margin/Card/VBox"]
+[node name="TestOutput" type="RichTextLabel" parent="Margin/Card/VBox" unique_id=1751738267]
 custom_minimum_size = Vector2(0, 190)
 layout_mode = 2
 size_flags_vertical = 3

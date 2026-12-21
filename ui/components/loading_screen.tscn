@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://v5d38p2hlvwr"]
 
-[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="1_theme"]
-[ext_resource type="Script" path="res://ui/components/loading_screen.gd" id="2_script"]
+[ext_resource type="Theme" uid="uid://82wurlq0mdfw" path="res://ui/theme/numera_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://b6es12xyhiab2" path="res://ui/components/loading_screen.gd" id="2_script"]
 
-[node name="LoadingScreen" type="Control"]
+[node name="LoadingScreen" type="Control" unique_id=658624439]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_vertical = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=977245972]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +23,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.07451, 0.164706, 0.141176, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1333535061]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,27 +31,27 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Card" type="PanelContainer" parent="CenterContainer"]
+[node name="Card" type="PanelContainer" parent="CenterContainer" unique_id=2075155782]
 custom_minimum_size = Vector2(520, 180)
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="CenterContainer/Card"]
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Card" unique_id=1275313130]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="StatusLabel" type="Label" parent="CenterContainer/Card/VBox"]
+[node name="StatusLabel" type="Label" parent="CenterContainer/Card/VBox" unique_id=1787537436]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Cargando Numera..."
 horizontal_alignment = 1
 
-[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/Card/VBox"]
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/Card/VBox" unique_id=2144348442]
 custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
 show_percentage = false
 
-[node name="DetailLabel" type="Label" parent="CenterContainer/Card/VBox"]
+[node name="DetailLabel" type="Label" parent="CenterContainer/Card/VBox" unique_id=1991382489]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.88, 0.84, 1)
 theme_override_font_sizes/font_size = 15

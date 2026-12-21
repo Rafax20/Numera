@@ -68,10 +68,10 @@ static func save_json_atomic(file_path: String, payload: Dictionary) -> Error:
 
 
 static func load_json_with_fallback(file_path: String) -> Dictionary:
-	var primary := load_json_variant(file_path)
+	var primary: Variant = load_json_variant(file_path)
 	if primary is Dictionary:
 		return primary as Dictionary
-	var backup := load_json_variant(file_path + ".bak")
+	var backup: Variant = load_json_variant(file_path + ".bak")
 	if backup is Dictionary:
 		return backup as Dictionary
 	return {}

@@ -5,17 +5,16 @@ extends RefCounted
 
 
 static func run_all(audio_mgr: Node = null, persistence_svc: Node = null) -> Dictionary:
-	var passed := 0
-	var failed := 0
+	var stats: Dictionary = {"passed": 0, "failed": 0}
 	var details: Array[String] = []
 
-	var record := func(name: String, ok: bool, msg: String = "") -> void:
+	var record: Callable = func(test_name: String, ok: bool, msg: String = "") -> void:
 		if ok:
-			passed += 1
-			details.append("[PASS] " + name)
+			stats["passed"] = int(stats["passed"]) + 1
+			details.append("[PASS] " + test_name)
 		else:
-			failed += 1
-			details.append("[FAIL] " + name + (" - " + msg if not msg.is_empty() else ""))
+			stats["failed"] = int(stats["failed"]) + 1
+			details.append("[FAIL] " + test_name + (" - " + msg if not msg.is_empty() else ""))
 
 	# 1. QuestionData validacion y mezcla
 	var q_valid := QuestionData.from_dict({
@@ -153,11 +152,11 @@ static func run_all(audio_mgr: Node = null, persistence_svc: Node = null) -> Dic
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(test_cfg))
 		record.call("AudioManager buses y ConfigFile", buses_ok and cfg_err == OK and absf(restored - 0.65) < 0.02)
 
-	return {"passed": passed, "failed": failed, "details": details}
+	return {"passed": int(stats["passed"]), "failed": int(stats["failed"]), "details": details}
 
 
 static func _cleanup_smoke_file(res_or_user_path: String) -> void:
-	for suffix in ["", ".bak", ".tmp"]:
-		var full := res_or_user_path + suffix
+	for suffix: String in ["", ".bak", ".tmp"]:
+		var full: String = res_or_user_path + suffix
 		if FileAccess.file_exists(full):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(full))
