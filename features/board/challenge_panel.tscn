@@ -1,0 +1,140 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://features/board/challenge_panel.gd" id="1_challenge_script"]
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="2_theme"]
+
+[node name="ChallengePanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_challenge_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.08, 0.07, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(720, 440)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Reto del Valle"
+
+[node name="DifficultyLabel" type="Label" parent="Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+text = "Dificultad: Facil"
+
+[node name="SubtitleLabel" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.9, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "Responde correctamente para avanzar."
+
+[node name="ProgressLabel" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.85, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+text = "Pregunta 1 / 1"
+
+[node name="PromptBox" type="PanelContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+
+[node name="PromptLabel" type="Label" parent="Center/Card/VBox/PromptBox"]
+custom_minimum_size = Vector2(640, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Enunciado de la pregunta"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="OptionsGrid" type="GridContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="OptionButton0" type="Button" parent="Center/Card/VBox/OptionsGrid"]
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Opcion 1"
+
+[node name="OptionButton1" type="Button" parent="Center/Card/VBox/OptionsGrid"]
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Opcion 2"
+
+[node name="OptionButton2" type="Button" parent="Center/Card/VBox/OptionsGrid"]
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Opcion 3"
+
+[node name="OptionButton3" type="Button" parent="Center/Card/VBox/OptionsGrid"]
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Opcion 4"
+
+[node name="HintLabel" type="Label" parent="Center/Card/VBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Pista:"
+autowrap_mode = 2
+
+[node name="FeedbackLabel" type="Label" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = ""
+autowrap_mode = 2
+
+[node name="ActionRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HintButton" type="Button" parent="Center/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+text = "Ver Pista"
+
+[node name="Spacer" type="Control" parent="Center/Card/VBox/ActionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContinueButton" type="Button" parent="Center/Card/VBox/ActionRow"]
+visible = false
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+text = "Continuar"

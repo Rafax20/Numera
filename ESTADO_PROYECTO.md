@@ -4,8 +4,8 @@
 > Referencia maestra: [RECETA_DESARROLLO.md](RECETA_DESARROLLO.md) | Reglas para IA: [AGENTS.md](AGENTS.md)
 
 ## Estado actual
-- **Fase activa:** `Fase 4 — Tablero Interactivo 2.5D Data-Driven y Examen Final`
-- **Estado general:** Fases 0, 1, 2 y 3 completadas y verificadas en Godot 4.8-stable headless CLI (`37 PASS, 0 FAIL`: Menú Principal, Perfiles Locales, Ajustes de Audio/Pantalla, Selector de Bandas/Temas con Prueba Diagnóstica de Prerrequisitos y escena puente). Lista para iniciar Fase 4.
+- **Fase activa:** `Fase 5 — Framework MinigameBase y los 7 Minijuegos`
+- **Estado general:** Fases 0, 1, 2, 3 y 4 completadas y verificadas en Godot 4.8-stable headless CLI (`44 PASS, 0 FAIL`: Tablero 2.5D data-driven `world_01_dino_valley.json`, dado 3D animado, panel de retos adaptativos, tutorial de Mia, examen final con resumen y persistencia de progreso/reanudacion). Lista para iniciar Fase 5.
 - **Última actualización:** 2026-12-22
 - **Versión activa de Godot:** Godot 4.8-stable (rama Godot 4.x estable, actualizable de forma continua según ADR-003)
 
@@ -32,8 +32,8 @@
 - [x] **Fase 1 — Núcleo Arquitectónico y Navegación** *(Completada y verificada por CLI headless en Godot 4.8-stable: 0 errores de arranque y smoke tests PASS)*
 - [x] **Fase 2 — Currículo v1 y Motor Adaptativo** *(Completada y verificada por CLI headless en Godot 4.8-stable: 102 preguntas originales exactas en `band_1`/`band_4`, `QuestionGenerator` determinístico, huella SHA-256 y `33 PASS, 0 FAIL`)*
 - [x] **Fase 3 — Menú Principal, Perfiles, Ajustes y Selector de Bandas/Temas** *(Completada y verificada por CLI headless en Godot 4.8-stable: `main_menu.tscn`, modales de perfil/ajustes/selector con diagnóstico, `board_placeholder.tscn` y `37 PASS, 0 FAIL`)*
-- [ ] **Fase 4 — Tablero Interactivo 2.5D Data-Driven y Examen Final** *(Siguiente)*
-- [ ] **Fase 5 — Framework `MinigameBase` y los 7 Minijuegos**
+- [x] **Fase 4 — Tablero Interactivo 2.5D Data-Driven y Examen Final** *(Completada y verificada por CLI headless en Godot 4.8-stable: `world_01_dino_valley.json`, `board_25d.tscn`, `dice_3d.tscn`, `challenge_panel.tscn`, `exam_summary_modal.tscn`, `board_tutorial_overlay.tscn`, `BoardLogicService`, `BoardPlayerState` y `44 PASS, 0 FAIL`)*
+- [ ] **Fase 5 — Framework `MinigameBase` y los 7 Minijuegos** *(Siguiente)*
 - [ ] **Fase 6 — Metajuego: Monedas, Álbum Lazy-Loaded y Logros**
 - [ ] **Fase 7 — Módulos Pedagógicos Avanzados**
 - [ ] **Fase 8 — Pulido, Pruebas End-to-End y Exportación PC (+ Web opcional)**

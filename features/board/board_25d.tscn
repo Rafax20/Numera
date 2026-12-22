@@ -1,0 +1,365 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="Script" path="res://features/board/board_25d.gd" id="1_board_script"]
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://features/board/dice_3d.tscn" id="3_dice_scene"]
+[ext_resource type="PackedScene" path="res://features/board/challenge_panel.tscn" id="4_challenge_scene"]
+[ext_resource type="PackedScene" path="res://features/board/exam_summary_modal.tscn" id="5_exam_scene"]
+[ext_resource type="PackedScene" path="res://features/board/board_tutorial_overlay.tscn" id="6_tutorial_scene"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_valley"]
+sky_top_color = Color(0.28, 0.56, 0.72, 1)
+sky_horizon_color = Color(0.95, 0.87, 0.69, 1)
+ground_bottom_color = Color(0.18, 0.34, 0.25, 1)
+ground_horizon_color = Color(0.84, 0.78, 0.62, 1)
+
+[sub_resource type="Sky" id="Sky_valley"]
+sky_material = SubResource("ProceduralSkyMaterial_valley")
+
+[sub_resource type="Environment" id="Environment_valley"]
+background_mode = 2
+sky = SubResource("Sky_valley")
+ambient_light_source = 2
+ambient_light_color = Color(0.92, 0.9, 0.82, 1)
+ambient_light_energy = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.24, 0.48, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_island"]
+size = Vector3(44, 1.4, 34)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cliff"]
+albedo_color = Color(0.55, 0.43, 0.29, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_cliff"]
+size = Vector3(45, 2.2, 35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_river"]
+albedo_color = Color(0.18, 0.62, 0.66, 1)
+roughness = 0.22
+
+[sub_resource type="BoxMesh" id="BoxMesh_river"]
+size = Vector3(3.6, 0.14, 34.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rock"]
+albedo_color = Color(0.45, 0.4, 0.35, 1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_volcano"]
+top_radius = 1.6
+bottom_radius = 5.4
+height = 7.5
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lava"]
+albedo_color = Color(0.94, 0.42, 0.16, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_crater"]
+top_radius = 1.15
+bottom_radius = 1.15
+height = 0.4
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.54, 0.36, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_bridge"]
+size = Vector3(5.2, 0.28, 2.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_foliage"]
+albedo_color = Color(0.18, 0.38, 0.22, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tree_top"]
+top_radius = 0.08
+bottom_radius = 1.4
+height = 3.2
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
+top_radius = 0.22
+bottom_radius = 0.32
+height = 1.6
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_arch_pillar"]
+size = Vector3(0.9, 4.2, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_arch_top"]
+size = Vector3(4.6, 0.9, 1.1)
+
+[sub_resource type="Curve3D" id="Curve3D_main"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 3.5, 0, -0.5, -14, 0.35, 10, -2.5, 0, 1.5, 2.5, 0, -1.5, -7, 0.35, 6, -2.5, 0, 1.5, 2.5, 0, -1.5, 0, 0.4, 0, -2.0, 0, -1.5, 2.0, 0, 1.5, 6, 0.38, 7, -1.5, 0, 2.5, 1.5, 0, -2.5, 12, 0.42, 4, -1.5, 0, 2.5, 1.5, 0, -2.5, 9, 0.48, -4, -2.5, 0, 1.5, 0, 0, 0, 14, 0.6, -10),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
+[sub_resource type="Curve3D" id="Curve3D_shortcut"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 2.5, 0, -1.8, 0, 0.4, 0, -2.5, 0, 1.8, 2.5, 0, -1.8, 6.8, 0.5, -4.8, -2.5, 0, 1.8, 0, 0, 0, 14, 0.6, -10),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[node name="Board25D" type="Node3D"]
+script = ExtResource("1_board_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_valley")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, -0.454519, 0.454519, 0, 0.707107, 0.707107, -0.642788, -0.541675, 0.541675, 12, 22, 12)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="MainCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.669131, 0.743145, 0, -0.743145, 0.669131, -14, 14.8, 23)
+fov = 48.0
+
+[node name="DioramaRoot" type="Node3D" parent="."]
+
+[node name="IslandTop" type="MeshInstance3D" parent="DioramaRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+material_override = SubResource("StandardMaterial3D_grass")
+mesh = SubResource("BoxMesh_island")
+
+[node name="IslandCliff" type="MeshInstance3D" parent="DioramaRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+material_override = SubResource("StandardMaterial3D_cliff")
+mesh = SubResource("BoxMesh_cliff")
+
+[node name="River" type="MeshInstance3D" parent="DioramaRoot"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 0, 0.02, 0)
+material_override = SubResource("StandardMaterial3D_river")
+mesh = SubResource("BoxMesh_river")
+
+[node name="BranchBridge" type="MeshInstance3D" parent="DioramaRoot"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 0, 0.16, 0)
+material_override = SubResource("StandardMaterial3D_wood")
+mesh = SubResource("BoxMesh_bridge")
+
+[node name="Volcano" type="MeshInstance3D" parent="DioramaRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.6, -10)
+material_override = SubResource("StandardMaterial3D_rock")
+mesh = SubResource("CylinderMesh_volcano")
+
+[node name="VolcanoCrater" type="MeshInstance3D" parent="DioramaRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 7.25, -10)
+material_override = SubResource("StandardMaterial3D_lava")
+mesh = SubResource("CylinderMesh_crater")
+
+[node name="FinishArch" type="Node3D" parent="DioramaRoot"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 14, 0.6, -10)
+
+[node name="LeftPillar" type="MeshInstance3D" parent="DioramaRoot/FinishArch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 2.0, 0)
+material_override = SubResource("StandardMaterial3D_rock")
+mesh = SubResource("BoxMesh_arch_pillar")
+
+[node name="RightPillar" type="MeshInstance3D" parent="DioramaRoot/FinishArch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.0, 0)
+material_override = SubResource("StandardMaterial3D_rock")
+mesh = SubResource("BoxMesh_arch_pillar")
+
+[node name="TopBeam" type="MeshInstance3D" parent="DioramaRoot/FinishArch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
+material_override = SubResource("StandardMaterial3D_cliff")
+mesh = SubResource("BoxMesh_arch_top")
+
+[node name="Trees" type="Node3D" parent="DioramaRoot"]
+
+[node name="Tree1" type="Node3D" parent="DioramaRoot/Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 4)
+
+[node name="Trunk" type="MeshInstance3D" parent="DioramaRoot/Trees/Tree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+material_override = SubResource("StandardMaterial3D_wood")
+mesh = SubResource("CylinderMesh_trunk")
+
+[node name="Crown" type="MeshInstance3D" parent="DioramaRoot/Trees/Tree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+material_override = SubResource("StandardMaterial3D_foliage")
+mesh = SubResource("CylinderMesh_tree_top")
+
+[node name="Tree2" type="Node3D" parent="DioramaRoot/Trees"]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -7, 0, -4)
+
+[node name="Trunk" type="MeshInstance3D" parent="DioramaRoot/Trees/Tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+material_override = SubResource("StandardMaterial3D_wood")
+mesh = SubResource("CylinderMesh_trunk")
+
+[node name="Crown" type="MeshInstance3D" parent="DioramaRoot/Trees/Tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+material_override = SubResource("StandardMaterial3D_foliage")
+mesh = SubResource("CylinderMesh_tree_top")
+
+[node name="Tree3" type="Node3D" parent="DioramaRoot/Trees"]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -5, 0, 12)
+
+[node name="Trunk" type="MeshInstance3D" parent="DioramaRoot/Trees/Tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+material_override = SubResource("StandardMaterial3D_wood")
+mesh = SubResource("CylinderMesh_trunk")
+
+[node name="Crown" type="MeshInstance3D" parent="DioramaRoot/Trees/Tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+material_override = SubResource("StandardMaterial3D_foliage")
+mesh = SubResource("CylinderMesh_tree_top")
+
+[node name="Tree4" type="Node3D" parent="DioramaRoot/Trees"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 17, 0, 9)
+
+[node name="Trunk" type="MeshInstance3D" parent="DioramaRoot/Trees/Tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+material_override = SubResource("StandardMaterial3D_wood")
+mesh = SubResource("CylinderMesh_trunk")
+
+[node name="Crown" type="MeshInstance3D" parent="DioramaRoot/Trees/Tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+material_override = SubResource("StandardMaterial3D_foliage")
+mesh = SubResource("CylinderMesh_tree_top")
+
+[node name="Tree5" type="Node3D" parent="DioramaRoot/Trees"]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 4, 0, -11)
+
+[node name="Trunk" type="MeshInstance3D" parent="DioramaRoot/Trees/Tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+material_override = SubResource("StandardMaterial3D_wood")
+mesh = SubResource("CylinderMesh_trunk")
+
+[node name="Crown" type="MeshInstance3D" parent="DioramaRoot/Trees/Tree5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+material_override = SubResource("StandardMaterial3D_foliage")
+mesh = SubResource("CylinderMesh_tree_top")
+
+[node name="TileMarkers" type="Node3D" parent="DioramaRoot"]
+
+[node name="MainPath3D" type="Path3D" parent="."]
+curve = SubResource("Curve3D_main")
+
+[node name="ShortcutPath3D" type="Path3D" parent="."]
+curve = SubResource("Curve3D_shortcut")
+
+[node name="TokensRoot" type="Node3D" parent="."]
+
+[node name="DiceAnchor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2, 1.0, 11.4)
+
+[node name="Dice3D" parent="DiceAnchor" instance=ExtResource("3_dice_scene")]
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="TopBar" type="PanelContainer" parent="HUDLayer/Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 78.0
+grow_horizontal = 2
+
+[node name="Margin" type="MarginContainer" parent="HUDLayer/Root/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 2
+
+[node name="Row" type="HBoxContainer" parent="HUDLayer/Root/TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="PlayerLabel" type="Label" parent="HUDLayer/Root/TopBar/Margin/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Jugador"
+
+[node name="TileLabel" type="Label" parent="HUDLayer/Root/TopBar/Margin/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+text = "Casilla 0 / 29"
+
+[node name="CoinsLabel" type="Label" parent="HUDLayer/Root/TopBar/Margin/Row"]
+layout_mode = 2
+text = "Monedas: 0"
+
+[node name="DifficultyLabel" type="Label" parent="HUDLayer/Root/TopBar/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Nivel: Facil"
+
+[node name="MenuButton" type="Button" parent="HUDLayer/Root/TopBar/Margin/Row"]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+text = "Volver al Menu"
+
+[node name="BottomBar" type="PanelContainer" parent="HUDLayer/Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -92.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="HUDLayer/Root/BottomBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="Row" type="HBoxContainer" parent="HUDLayer/Root/BottomBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="RollButton" type="Button" parent="HUDLayer/Root/BottomBar/Margin/Row"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+text = "Lanzar Dado"
+
+[node name="StatusLabel" type="Label" parent="HUDLayer/Root/BottomBar/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pulsa 'Lanzar Dado' para avanzar por el Valle Prehistorico."
+autowrap_mode = 2
+
+[node name="RouteLabel" type="Label" parent="HUDLayer/Root/BottomBar/Margin/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 0.72, 1)
+text = "Ruta: Principal"
+
+[node name="ChallengePanel" parent="HUDLayer/Root" instance=ExtResource("4_challenge_scene")]
+visible = false
+layout_mode = 1
+
+[node name="ExamSummaryModal" parent="HUDLayer/Root" instance=ExtResource("5_exam_scene")]
+visible = false
+layout_mode = 1
+
+[node name="BoardTutorialOverlay" parent="HUDLayer/Root" instance=ExtResource("6_tutorial_scene")]
+visible = false
+layout_mode = 1

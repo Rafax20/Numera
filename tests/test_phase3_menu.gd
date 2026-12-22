@@ -48,7 +48,7 @@ static func run_all() -> Dictionary:
 		"res://features/menu/profile_modal.tscn",
 		"res://features/menu/settings_modal.tscn",
 		"res://features/menu/practice_selector_modal.tscn",
-		"res://features/board/board_placeholder.tscn",
+		"res://features/board/board_25d.tscn",
 	]
 	var bad_nodes: Array[String] = []
 	var all_loaded: bool = true

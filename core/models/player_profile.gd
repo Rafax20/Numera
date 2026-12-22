@@ -19,6 +19,8 @@ var previous_tile: int = 0
 var took_shortcut: bool = false
 var pending_challenge: bool = false
 var in_final_exam: bool = false
+var exam_correct: int = 0
+var exam_answered: int = 0
 var difficulty: int = 0
 var coins: int = 0
 var tutorial_seen: bool = false
@@ -56,6 +58,8 @@ static func from_dict(data: Dictionary) -> PlayerProfile:
 	profile.took_shortcut = bool(data.get("took_shortcut", false))
 	profile.pending_challenge = bool(data.get("pending_challenge", false))
 	profile.in_final_exam = bool(data.get("in_final_exam", false))
+	profile.exam_correct = maxi(0, int(data.get("exam_correct", 0)))
+	profile.exam_answered = maxi(0, int(data.get("exam_answered", 0)))
 	profile.difficulty = clampi(int(data.get("difficulty", 0)), 0, 2)
 	profile.coins = maxi(0, int(data.get("coins", 0)))
 	profile.tutorial_seen = bool(data.get("tutorial_seen", false))
@@ -92,6 +96,8 @@ func to_dict() -> Dictionary:
 		"took_shortcut": took_shortcut,
 		"pending_challenge": pending_challenge,
 		"in_final_exam": in_final_exam,
+		"exam_correct": exam_correct,
+		"exam_answered": exam_answered,
 		"difficulty": difficulty,
 		"coins": coins,
 		"tutorial_seen": tutorial_seen,

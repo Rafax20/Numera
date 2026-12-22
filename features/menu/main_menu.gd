@@ -3,7 +3,7 @@ extends Control
 
 ## Menu principal offline-first de Numera (sin login obligatorio ni etiquetas de primaria).
 
-const BOARD_PLACEHOLDER_SCENE: String = "res://features/board/board_placeholder.tscn"
+const BOARD_SCENE_PATH: String = "res://features/board/board_25d.tscn"
 
 @onready var profile_summary: Label = $Margin/Layout/TopBar/ProfileSummary
 @onready var play_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/PlayButton
@@ -118,4 +118,4 @@ func _on_selection_confirmed(band_id: String, topic_id: String, mode: String) ->
 	PersistenceService.save_profile(SessionManager.current_profile)
 	PersistenceService.save_last_profile_id(SessionManager.current_profile.profile_id)
 	_refresh_summary()
-	SceneRouter.change_scene(BOARD_PLACEHOLDER_SCENE, true)
+	SceneRouter.change_scene(BOARD_SCENE_PATH, true)
