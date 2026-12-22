@@ -1,0 +1,113 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://features/minigames/cockpit_choice/cockpit_choice.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://features/minigames/_base/minigame_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://features/minigames/_base/instruction_banner.tscn" id="4_banner"]
+
+[node name="CockpitChoice" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.075, 0.165, 0.141, 0.98)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="MinigameHUD" parent="VBox" instance=ExtResource("3_hud")]
+layout_mode = 2
+
+[node name="PromptCard" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PromptVBox" type="VBoxContainer" parent="VBox/PromptCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BridgeTitle" type="Label" parent="VBox/PromptCard/PromptVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 18
+text = "Puente de Bifurcacion - Desbloquea el Atajo"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="VBox/PromptCard/PromptVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Enunciado de compuerta"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HintLabel" type="Label" parent="VBox/PromptCard/PromptVBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Pista"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="GatesRow" type="HBoxContainer" parent="VBox"]
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Gate0" type="Button" parent="VBox/GatesRow"]
+custom_minimum_size = Vector2(220, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Compuerta A
+10"
+
+[node name="Gate1" type="Button" parent="VBox/GatesRow"]
+custom_minimum_size = Vector2(220, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Compuerta B
+20"
+
+[node name="Gate2" type="Button" parent="VBox/GatesRow"]
+custom_minimum_size = Vector2(220, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Compuerta C
+30"
+
+[node name="FeedbackLabel" type="Label" parent="VBox"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="InstructionBanner" parent="." instance=ExtResource("4_banner")]
+visible = false
+layout_mode = 1

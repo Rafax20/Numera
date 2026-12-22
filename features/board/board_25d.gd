@@ -36,6 +36,7 @@ const TILE_COLOR_FINISH: Color = Color(0.98, 0.84, 0.28, 1.0)
 @onready var status_label: Label = $HUDLayer/Root/BottomBar/Margin/Row/StatusLabel
 @onready var route_label: Label = $HUDLayer/Root/BottomBar/Margin/Row/RouteLabel
 
+@onready var minigame_host: Control = $HUDLayer/Root/MinigameHost
 @onready var challenge_panel: ChallengePanel = $HUDLayer/Root/ChallengePanel
 @onready var exam_summary_modal: ExamSummaryModal = $HUDLayer/Root/ExamSummaryModal
 @onready var tutorial_overlay: BoardTutorialOverlay = $HUDLayer/Root/BoardTutorialOverlay
@@ -47,6 +48,7 @@ var _board: BoardDefinition = null
 var _state: TurnState = TurnState.IDLE
 var _last_dice: int = 1
 var _active_challenge_kind: String = "normal"
+var _active_minigame: MinigameBase = null
 var _seed_counter: int = 1
 var _path_follows: Dictionary = {}
 var _camera_offset: Vector3 = Vector3(0.0, 14.5, 13.0)
@@ -339,8 +341,24 @@ func _on_tutorial_completed() -> void:
 
 
 func _on_menu_pressed() -> void:
+	_clear_active_minigame()
 	_persist_active_player()
 	SceneRouter.change_scene(MAIN_MENU_SCENE, true)
+
+
+func _clear_active_minigame() -> void:
+	if _active_minigame != null:
+		if _active_minigame.minigame_finished.is_connected(_on_minigame_finished):
+			_active_minigame.minigame_finished.disconnect(_on_minigame_finished)
+		_active_minigame.queue_free()
+		_active_minigame = null
+	if minigame_host != null:
+		minigame_host.visible = false
+
+
+func _on_minigame_finished(result: MinigameResult) -> void:
+	_clear_active_minigame()
+	_on_challenge_finished(result)
 
 
 func _on_roll_pressed() -> void:
@@ -449,6 +467,44 @@ func _open_challenge_for_tile(tile_index: int) -> void:
 
 	var topic_ids: Array[String] = _get_active_topic_ids(active_p)
 	var seed_val: int = _next_seed()
+	_active_challenge_kind = "branch" if tile_type == "branch" else "normal"
+
+	if minigame_host != null and MinigameRegistry.has_minigame(minigame_id):
+		var mg_cfg: Dictionary = MinigameRegistry.get_config(minigame_id)
+		var preferred_topic: String = str(mg_cfg.get("preferred_topic", "")).strip_edges().to_lower()
+		var mg_topics: Array[String] = topic_ids
+		if not preferred_topic.is_empty() and band != null and band.has_topic(preferred_topic):
+			mg_topics = [preferred_topic]
+		var q_count: int = maxi(1, int(mg_cfg.get("question_count", 4)))
+		var mg_questions: Array[QuestionData] = ContentRepository.get_deterministic_round(
+			mg_topics,
+			active_p.difficulty,
+			q_count,
+			seed_val,
+			true
+		)
+		var mg_instance: MinigameBase = MinigameRegistry.instantiate_minigame(minigame_id)
+		if mg_instance != null:
+			_clear_active_minigame()
+			var mg_ctx: MinigameContext = MinigameContext.new()
+			mg_ctx.minigame_id = minigame_id
+			mg_ctx.level_band = active_p.band_id
+			mg_ctx.topic_ids = mg_topics
+			mg_ctx.difficulty = active_p.difficulty
+			mg_ctx.target_hits = maxi(1, int(mg_cfg.get("target_hits", 3)))
+			mg_ctx.max_lives = maxi(1, int(mg_cfg.get("max_lives", 3)))
+			mg_ctx.questions = mg_questions
+			mg_ctx.theme_id = "dino_valley"
+			mg_ctx.match_seed = seed_val
+			mg_ctx.player_id = active_p.player_id
+			_active_minigame = mg_instance
+			minigame_host.add_child(mg_instance)
+			minigame_host.visible = true
+			mg_instance.minigame_finished.connect(_on_minigame_finished)
+			mg_instance.setup(mg_ctx)
+			mg_instance.start_minigame()
+			return
+
 	var questions: Array[QuestionData] = ContentRepository.get_deterministic_round(
 		topic_ids,
 		active_p.difficulty,
@@ -470,14 +526,12 @@ func _open_challenge_for_tile(tile_index: int) -> void:
 	ctx.player_id = active_p.player_id
 
 	if tile_type == "branch":
-		_active_challenge_kind = "branch"
 		challenge_panel.start_challenge(
 			ctx,
 			"Puente de Bifurcacion (Casilla %d)" % tile_index,
 			"Acierta para desbloquear el atajo corto del valle."
 		)
 	else:
-		_active_challenge_kind = "normal"
 		challenge_panel.start_challenge(
 			ctx,
 			"%s (Casilla %d)" % [tile_name, tile_index],

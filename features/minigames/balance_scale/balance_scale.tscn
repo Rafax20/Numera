@@ -1,0 +1,105 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://features/minigames/balance_scale/balance_scale.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://features/minigames/_base/minigame_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://features/minigames/_base/scratchpad.tscn" id="4_pad"]
+[ext_resource type="PackedScene" path="res://features/minigames/_base/instruction_banner.tscn" id="5_banner"]
+
+[node name="BalanceScale" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.075, 0.165, 0.141, 0.98)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="MinigameHUD" parent="VBox" instance=ExtResource("3_hud")]
+layout_mode = 2
+
+[node name="ScaleCanvas" type="Control" parent="VBox"]
+custom_minimum_size = Vector2(0, 290)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HintLabel" type="Label" parent="VBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Pista"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="OptionsGrid" type="GridContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Option0" type="Button" parent="VBox/OptionsGrid"]
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "A"
+
+[node name="Option1" type="Button" parent="VBox/OptionsGrid"]
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "B"
+
+[node name="Option2" type="Button" parent="VBox/OptionsGrid"]
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "C"
+
+[node name="Option3" type="Button" parent="VBox/OptionsGrid"]
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "D"
+
+[node name="FeedbackLabel" type="Label" parent="VBox"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Scratchpad" parent="." instance=ExtResource("4_pad")]
+visible = false
+layout_mode = 1
+
+[node name="InstructionBanner" parent="." instance=ExtResource("5_banner")]
+visible = false
+layout_mode = 1

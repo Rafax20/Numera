@@ -1,0 +1,121 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://features/minigames/conveyor_sort/conveyor_sort.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://features/minigames/_base/minigame_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://features/minigames/_base/instruction_banner.tscn" id="4_banner"]
+
+[node name="ConveyorSort" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.075, 0.165, 0.141, 0.98)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="MinigameHUD" parent="VBox" instance=ExtResource("3_hud")]
+layout_mode = 2
+
+[node name="RuleLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 22
+text = "Clasifica la caja"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BeltArea" type="Control" parent="VBox"]
+custom_minimum_size = Vector2(0, 210)
+layout_mode = 2
+size_flags_vertical = 3
+clip_contents = true
+
+[node name="BeltTrack" type="ColorRect" parent="VBox/BeltArea"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 42.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24, 0.3, 0.28, 1)
+
+[node name="CrateCard" type="PanelContainer" parent="VBox/BeltArea"]
+custom_minimum_size = Vector2(280, 96)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 40.0
+offset_right = 300.0
+offset_bottom = 136.0
+
+[node name="CrateLabel" type="Label" parent="VBox/BeltArea/CrateCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "12 + 8"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HintLabel" type="Label" parent="VBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Pista"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BinsRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="LeftBinButton" type="Button" parent="VBox/BinsRow"]
+custom_minimum_size = Vector2(300, 74)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "<- PAR"
+
+[node name="RightBinButton" type="Button" parent="VBox/BinsRow"]
+custom_minimum_size = Vector2(300, 74)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "IMPAR ->"
+
+[node name="FeedbackLabel" type="Label" parent="VBox"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="InstructionBanner" parent="." instance=ExtResource("4_banner")]
+visible = false
+layout_mode = 1

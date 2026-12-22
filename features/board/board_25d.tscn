@@ -352,6 +352,15 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.9, 0.72, 1)
 text = "Ruta: Principal"
 
+[node name="MinigameHost" type="Control" parent="HUDLayer/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="ChallengePanel" parent="HUDLayer/Root" instance=ExtResource("4_challenge_scene")]
 visible = false
 layout_mode = 1

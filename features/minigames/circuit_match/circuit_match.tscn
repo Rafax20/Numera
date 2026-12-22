@@ -1,0 +1,148 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://features/minigames/circuit_match/circuit_match.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://features/minigames/_base/minigame_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://features/minigames/_base/instruction_banner.tscn" id="4_banner"]
+
+[node name="CircuitMatch" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.075, 0.165, 0.141, 0.98)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="MinigameHUD" parent="VBox" instance=ExtResource("3_hud")]
+layout_mode = 2
+
+[node name="BoardArea" type="Control" parent="VBox"]
+custom_minimum_size = Vector2(0, 390)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Columns" type="HBoxContainer" parent="VBox/BoardArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 20.0
+offset_right = -36.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 180
+
+[node name="LeftColumn" type="VBoxContainer" parent="VBox/BoardArea/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Left0" type="Button" parent="VBox/BoardArea/Columns/LeftColumn"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Expr 1"
+
+[node name="Left1" type="Button" parent="VBox/BoardArea/Columns/LeftColumn"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Expr 2"
+
+[node name="Left2" type="Button" parent="VBox/BoardArea/Columns/LeftColumn"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Expr 3"
+
+[node name="Left3" type="Button" parent="VBox/BoardArea/Columns/LeftColumn"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Expr 4"
+
+[node name="RightColumn" type="VBoxContainer" parent="VBox/BoardArea/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Right0" type="Button" parent="VBox/BoardArea/Columns/RightColumn"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Res 1"
+
+[node name="Right1" type="Button" parent="VBox/BoardArea/Columns/RightColumn"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Res 2"
+
+[node name="Right2" type="Button" parent="VBox/BoardArea/Columns/RightColumn"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Res 3"
+
+[node name="Right3" type="Button" parent="VBox/BoardArea/Columns/RightColumn"]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Res 4"
+
+[node name="LinesOverlay" type="Control" parent="VBox/BoardArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HintLabel" type="Label" parent="VBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Pista"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="FeedbackLabel" type="Label" parent="VBox"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="InstructionBanner" parent="." instance=ExtResource("4_banner")]
+visible = false
+layout_mode = 1
