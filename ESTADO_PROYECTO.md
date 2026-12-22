@@ -4,8 +4,8 @@
 > Referencia maestra: [RECETA_DESARROLLO.md](RECETA_DESARROLLO.md) | Reglas para IA: [AGENTS.md](AGENTS.md)
 
 ## Estado actual
-- **Fase activa:** `Fase 9 — Publicacion Comercial en Steam`
-- **Estado general:** Fases 0, 1, 2, 3, 4, 5, 6, 7, 8 y 8B completadas y verificadas en Godot 4.8-stable headless CLI (`68 PASS, 0 FAIL`, 30/30 escenas `.tscn` limpias, 0 fugas de RIDs: Modo Fiesta local 2-4 jugadores asimetrico con podio, semilla deterministica y adaptador/protocolo Steam Lobbies). Todo el codigo del juego esta listo; solo resta la gestion comercial y subida a Steam (Fase 9).
+- **Fase activa:** `Proyecto listo para lanzamiento externo en Steam (Fases 0-9 tecnicas completadas)`
+- **Estado general:** Fases 0, 1, 2, 3, 4, 5, 6, 7, 8, 8B y preparacion tecnica de Fase 9 completadas y verificadas en Godot 4.8-stable headless CLI (`71 PASS, 0 FAIL`, 30/30 escenas `.tscn` limpias, 0 fugas de RIDs). Solo restan los tramites externos del autor en Steamworks Partner (descarga de plantillas Desktop, pago $100 USD, KYC pasaporte, W-8BEN con RIF, SWIFT USD, capsulas y `Release App`).
 - **Última actualización:** 2026-12-22
 - **Versión activa de Godot:** Godot 4.8-stable (rama Godot 4.x estable, actualizable de forma continua según ADR-003)
 
@@ -38,7 +38,7 @@
 - [x] **Fase 7 — Módulos Pedagógicos Avanzados** *(Completada y verificada por CLI headless en Godot 4.8-stable: `AnalyticsService` + export CSV, `TeacherPanel` con `TopicChart` dinamico, `TutorialCatalogService` + `tutorials_scene.tscn`, `TutorService` + `tutor_assistant_modal.tscn` y `60 PASS, 0 FAIL`)*
 - [x] **Fase 8 — Pulido, Pruebas End-to-End y Exportación PC (+ Web opcional)** *(Completada y verificada por CLI headless en Godot 4.8-stable: 6 SFX WAV originales, pulido teclado, `CHECKLIST_ACCESIBILIDAD_QA.md`, `export_presets.cfg` Win/Linux/Web, CI workflow, suite E2E y `64 PASS, 0 FAIL`)*
 - [x] **Fase 8B — Modo Fiesta Multijugador (Local 2-4 jugadores + Online Steam Lobbies)** *(Completada y verificada por CLI headless en Godot 4.8-stable: `PartyMatchService`, `SteamLobbyAdapter` autoritativo por Host con huella SHA-256, `party_lobby_modal.tscn`, `party_podium_modal.tscn`, turnos 2-4 en `Board25D` y `68 PASS, 0 FAIL`)*
-- [ ] **Fase 9 — Publicación Comercial en Steam** *(Pendiente: gestion comercial Steamworks, GodotSteam opcional, plantillas Desktop y subida via SteamPipe)*
+- [x] **Fase 9 — Publicación Comercial en Steam (Integracion tecnica y Kit SteamPipe)** *(Preparacion tecnica completada y verificada por CLI headless en Godot 4.8-stable: `SteamworksAdapter` offline-safe, ganchos en `AppConfig`/`PersistenceService`, plantillas `.vdf`, `achievements_steamworks.json`, `store_copy_es_en.md`, `GUIA_PUBLICACION_STEAM.md` y `71 PASS, 0 FAIL`. Pendientes unicamente los tramites externos del autor en Steamworks Partner)*
 
 ---
 

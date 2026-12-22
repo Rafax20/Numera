@@ -1,0 +1,15 @@
+"AppBuild"
+{
+	"AppID" "<APP_ID>"
+	"Desc" "Numera - Release Candidate Build"
+	"BuildOutput" "../build/steam_output"
+	"ContentRoot" "../build"
+	"SetLive" ""
+	"Preview" "0"
+	"Local" ""
+	"Depots"
+	{
+		"<DEPOT_WIN_ID>" "depot_windows_template.vdf"
+		"<DEPOT_LINUX_ID>" "depot_linux_template.vdf"
+	}
+}

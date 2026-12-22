@@ -1,0 +1,18 @@
+{
+  "app_id_placeholder": "<APP_ID>",
+  "auto_cloud": {
+    "windows_save_dir": "%APPDATA%\\Godot\\app_userdata\\Numera\\saves",
+    "linux_save_dir": "~/.local/share/godot/app_userdata/Numera/saves",
+    "pattern": "*.json"
+  },
+  "achievements": [
+    {"local_id": 1, "api_name": "ACH_VALLEY_CLEAR", "display_name_es": "Explorador del Valle", "display_name_en": "Valley Explorer", "description_es": "Supera el Examen Final y completa el Valle Prehistorico.", "description_en": "Pass the Final Exam and clear the Prehistoric Valley."},
+    {"local_id": 2, "api_name": "ACH_PERFECT_EXAM", "display_name_es": "Mente Exacta", "display_name_en": "Exact Mind", "description_es": "Aprueba el Examen Final con puntuacion perfecta (5/5).", "description_en": "Pass the Final Exam with a perfect score (5/5)."},
+    {"local_id": 3, "api_name": "ACH_SHORTCUT_MASTER", "display_name_es": "Atajo Desbloqueado", "display_name_en": "Shortcut Unlocked", "description_es": "Supera el reto del Puente de Bifurcacion en la casilla 12.", "description_en": "Clear the Branch Bridge challenge on tile 12."},
+    {"local_id": 4, "api_name": "ACH_FIRST_PACK", "display_name_es": "Primer Descubrimiento", "display_name_en": "First Discovery", "description_es": "Abre tu primer sobre en el album de dinosaurios y fosiles.", "description_en": "Open your first pack in the dinosaur and fossil album."},
+    {"local_id": 5, "api_name": "ACH_COLLECTOR_6", "display_name_es": "Curador Inicial", "display_name_en": "Starter Curator", "description_es": "Reune 6 laminas distintas en tu coleccion.", "description_en": "Collect 6 unique cards in your album."},
+    {"local_id": 6, "api_name": "ACH_COLLECTOR_12", "display_name_es": "Archivo del Valle", "display_name_en": "Valley Archive", "description_es": "Reune 12 laminas distintas en tu coleccion.", "description_en": "Collect 12 unique cards in your album."},
+    {"local_id": 7, "api_name": "ACH_ALBUM_COMPLETE", "display_name_es": "Maestro Paleontologo", "display_name_en": "Master Paleontologist", "description_es": "Completa las 24 laminas del album de Numera.", "description_en": "Complete all 24 cards in the Numera album."},
+    {"local_id": 8, "api_name": "ACH_COIN_SAVER", "display_name_es": "Tesoro de Ambar", "display_name_en": "Amber Treasure", "description_es": "Acumula 100 monedas o mas en tu perfil local.", "description_en": "Accumulate 100 or more coins in your local profile."}
+  ]
+}

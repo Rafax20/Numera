@@ -12,6 +12,7 @@ build/
 export/
 exports/
 steam_appid.txt
+steam/*_local.vdf
 
 # OS and temporary files
 .DS_Store

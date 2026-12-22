@@ -81,6 +81,8 @@ func unlock_achievement(profile: PlayerProfile, achievement_id: int) -> bool:
 	profile.achievements_owned.append(achievement_id)
 	profile.achievements_owned.sort()
 	save_profile(profile)
+	if AppConfig != null and AppConfig.steam_enabled and not AppConfig.offline_only:
+		SteamworksAdapter.sync_achievement_unlock(achievement_id)
 	collections_updated.emit()
 	return true
 
@@ -143,7 +145,8 @@ func load_last_profile_id(cfg_path: String = SESSION_CFG_PATH) -> String:
 	return "default"
 
 
-func sync_if_enabled() -> void:
-	if AppConfig.offline_only:
+func sync_if_enabled(profile: PlayerProfile = null) -> void:
+	if AppConfig.offline_only or not AppConfig.steam_enabled or profile == null:
 		return
-	# Punto de extension para Steam Cloud (Fase 9) o Modo Aula opcional.
+	var json_text: String = JSON.stringify(profile.to_dict())
+	SteamworksAdapter.sync_profile_to_cloud(profile.profile_id, json_text)

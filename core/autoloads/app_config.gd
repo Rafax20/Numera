@@ -8,6 +8,7 @@ const ENV_LOCAL_PATH: String = "res://.env"
 var dev_mode: bool = false
 var offline_only: bool = true
 var steam_enabled: bool = false
+var steam_app_id: int = 0
 var classroom_enabled: bool = false
 var classroom_url: String = ""
 var classroom_anon_key: String = ""
@@ -18,6 +19,9 @@ func _ready() -> void:
 	_load_optional_local_env()
 	if OS.has_feature("web"):
 		offline_only = true
+		steam_enabled = false
+	elif steam_enabled and not offline_only:
+		SteamworksAdapter.init_steam_if_available(steam_app_id)
 
 
 func _load_optional_local_env() -> void:
@@ -43,6 +47,13 @@ func _apply_env_value(key: String, value: String) -> void:
 	match key:
 		"NUMERA_DEV_MODE":
 			dev_mode = value.to_lower() in ["true", "1", "yes"]
+		"NUMERA_STEAM_ENABLED":
+			steam_enabled = value.to_lower() in ["true", "1", "yes"]
+			if steam_enabled:
+				offline_only = false
+		"NUMERA_STEAM_APP_ID":
+			if value.is_valid_int():
+				steam_app_id = absi(value.to_int())
 		"NUMERA_CLASSROOM_URL":
 			classroom_url = value
 			classroom_enabled = not classroom_url.is_empty()
