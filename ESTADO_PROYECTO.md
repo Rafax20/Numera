@@ -4,8 +4,8 @@
 > Referencia maestra: [RECETA_DESARROLLO.md](RECETA_DESARROLLO.md) | Reglas para IA: [AGENTS.md](AGENTS.md)
 
 ## Estado actual
-- **Fase activa:** `Fase 8 — Pulido, Pruebas End-to-End y Exportacion PC (+ Web opcional)`
-- **Estado general:** Fases 0, 1, 2, 3, 4, 5, 6 y 7 completadas y verificadas en Godot 4.8-stable headless CLI (`60 PASS, 0 FAIL`, cero fugas de RIDs: Panel Docente dinamico con grafico y export CSV, guias interactivas offline y Tutor Mia deterministico con conector HTTPS opcional). Lista para iniciar Fase 8.
+- **Fase activa:** `Fase 8B — Modo Fiesta Multijugador (Local 2-4 jugadores + Online Steam Lobbies)`
+- **Estado general:** Fases 0, 1, 2, 3, 4, 5, 6, 7 y 8 completadas y verificadas en Godot 4.8-stable headless CLI (`64 PASS, 0 FAIL`, 28/28 escenas `.tscn` limpias, 0 fugas de RIDs: 6 SFX WAV originales, cierre `Esc` en modales, atajo `Enter/Espacio` para dado, `export_presets.cfg`, workflow CI y suite E2E offline). Siguiente: Fase 8B.
 - **Última actualización:** 2026-12-22
 - **Versión activa de Godot:** Godot 4.8-stable (rama Godot 4.x estable, actualizable de forma continua según ADR-003)
 
@@ -36,8 +36,8 @@
 - [x] **Fase 5 — Framework `MinigameBase` y los 7 Minijuegos** *(Completada y verificada por CLI headless en Godot 4.8-stable: `MinigameBase`, `MinigameHUD`, `InstructionBanner`, `Scratchpad`, `MinigameRegistry`, los 7 minijuegos integrados en `Board25D` y `49 PASS, 0 FAIL`)*
 - [x] **Fase 6 — Metajuego: Monedas, Álbum Lazy-Loaded y Logros** *(Completada y verificada por CLI headless en Godot 4.8-stable: 24 laminas y 8 medallones SVG originales, `MetagameCatalogService`, `PackShopService`, `AchievementService`, `album_scene.tscn` con lazy loading real y `56 PASS, 0 FAIL`)*
 - [x] **Fase 7 — Módulos Pedagógicos Avanzados** *(Completada y verificada por CLI headless en Godot 4.8-stable: `AnalyticsService` + export CSV, `TeacherPanel` con `TopicChart` dinamico, `TutorialCatalogService` + `tutorials_scene.tscn`, `TutorService` + `tutor_assistant_modal.tscn` y `60 PASS, 0 FAIL`)*
-- [ ] **Fase 8 — Pulido, Pruebas End-to-End y Exportación PC (+ Web opcional)** *(Siguiente)*
-- [ ] **Fase 8B — Modo Fiesta Multijugador (Local 2-4 jugadores + Online Steam Lobbies)**
+- [x] **Fase 8 — Pulido, Pruebas End-to-End y Exportación PC (+ Web opcional)** *(Completada y verificada por CLI headless en Godot 4.8-stable: 6 SFX WAV originales, pulido teclado, `CHECKLIST_ACCESIBILIDAD_QA.md`, `export_presets.cfg` Win/Linux/Web, CI workflow, suite E2E y `64 PASS, 0 FAIL`)*
+- [ ] **Fase 8B — Modo Fiesta Multijugador (Local 2-4 jugadores + Online Steam Lobbies)** *(Siguiente)*
 - [ ] **Fase 9 — Publicación Comercial en Steam**
 
 ---

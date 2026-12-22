@@ -25,6 +25,12 @@ func _ready() -> void:
 		close_button.pressed.connect(hide_modal)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("ui_cancel"):
+		hide_modal()
+		get_viewport().set_input_as_handled()
+
+
 func show_modal() -> void:
 	if feedback_label != null:
 		feedback_label.text = ""

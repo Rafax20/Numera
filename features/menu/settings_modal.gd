@@ -29,6 +29,12 @@ func _ready() -> void:
 	_sync_from_services()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("ui_cancel"):
+		hide_modal()
+		get_viewport().set_input_as_handled()
+
+
 func _setup_resolutions() -> void:
 	if resolution_option == null:
 		return

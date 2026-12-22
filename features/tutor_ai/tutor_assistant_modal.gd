@@ -25,6 +25,12 @@ func _ready() -> void:
 		topic_option.item_selected.connect(_on_topic_selected)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("ui_cancel"):
+		_on_close_pressed()
+		get_viewport().set_input_as_handled()
+
+
 func _exit_tree() -> void:
 	_clear_steps()
 

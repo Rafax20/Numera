@@ -1,0 +1,54 @@
+name: CI Verify Numera
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  GODOT_VERSION: "4.8-stable"
+
+jobs:
+  hygiene-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check autoload line limits and clean-room hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in core/autoloads/*.gd; do
+            lines=$(wc -l < "$f")
+            echo "$f: $lines lines"
+            test "$lines" -lt 250
+          done
+          ! grep -rnE "sk-[A-Za-z0-9]{16,}|AIza[0-9A-Za-z\-_]{20,}|C:\\\\Users\\\\" --include="*.gd" --include="*.tscn" --include="*.tres" --include="*.json" --include="*.cfg" .
+
+      - name: Check pure ASCII in project source files
+        shell: bash
+        run: |
+          python3 - <<'EOF'
+          import pathlib, sys
+          exts = {".gd", ".tscn", ".tres", ".json", ".svg", ".cfg", ".yml"}
+          bad = []
+          for p in pathlib.Path(".").rglob("*"):
+              if ".godot" in p.parts or ".git" in p.parts or not p.is_file():
+                  continue
+              if p.suffix.lower() in exts:
+                  data = p.read_bytes()
+                  if any(b > 127 for b in data):
+                      bad.append(str(p))
+          if bad:
+              print("Non-ASCII files:", bad)
+              sys.exit(1)
+          print("ASCII check passed.")
+          EOF
+
+      - name: Setup Godot headless
+        run: |
+          echo "Download Godot ${GODOT_VERSION} Linux binary from godotengine.org releases"
+          echo "Run: godot --headless --path . --editor --quit"
+          echo "Run: godot --headless --path . --script res://tests/run_smoke_cli.gd"

@@ -283,6 +283,7 @@ func _on_buy_pack_pressed() -> void:
 
 	if status_label != null:
 		status_label.text = "Sobre abierto! Revisa tus 3 laminas."
+	AudioManager.play_sfx("res://assets/audio/sfx/sfx_pack_open.wav")
 	_refresh_summary()
 	_render_page(_current_page)
 	if pack_opening_modal != null:

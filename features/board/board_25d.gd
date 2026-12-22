@@ -373,7 +373,13 @@ func _on_roll_pressed() -> void:
 	_update_roll_button()
 	_position_dice_near_player(active_p)
 	_set_status("Lanzando el dado...")
+	AudioManager.play_sfx("res://assets/audio/sfx/sfx_dice_roll.wav")
 	dice_3d.roll()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _state == TurnState.IDLE and event.is_action_pressed("submit"):
+		_on_roll_pressed()
 
 
 func _on_dice_roll_finished(result_value: int) -> void:
@@ -626,6 +632,7 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 		if result.won:
 			active_p.took_shortcut = true
 			active_p.coins += BoardLogicService.NORMAL_REWARD_COINS
+			AudioManager.play_sfx("res://assets/audio/sfx/sfx_correct.wav")
 			AudioManager.play_praise()
 			_set_status("Atajo desbloqueado! +%d monedas. Ahora tomas la ruta corta." % BoardLogicService.NORMAL_REWARD_COINS)
 			_snap_player_to_tile(active_p)
@@ -642,6 +649,7 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 				_last_dice
 			)
 			active_p.current_tile = rollback_branch
+			AudioManager.play_sfx("res://assets/audio/sfx/sfx_wrong.wav")
 			AudioManager.play_encouragement()
 			_set_status("Sigue practicando. Regresas a la casilla %d." % rollback_branch)
 			_persist_active_player()
@@ -652,6 +660,7 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 	# Casilla normal
 	if result.won:
 		active_p.coins += BoardLogicService.NORMAL_REWARD_COINS
+		AudioManager.play_sfx("res://assets/audio/sfx/sfx_correct.wav")
 		AudioManager.play_praise()
 		_set_status("Muy bien! Aseguras la casilla %d (+%d monedas)." % [active_p.current_tile, BoardLogicService.NORMAL_REWARD_COINS])
 		_persist_active_player()
@@ -666,6 +675,7 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 			_last_dice
 		)
 		active_p.current_tile = rollback_tile
+		AudioManager.play_sfx("res://assets/audio/sfx/sfx_wrong.wav")
 		AudioManager.play_encouragement()
 		_set_status("Buen intento. Retrocedes a la casilla %d para reforzar." % rollback_tile)
 		_persist_active_player()
@@ -697,6 +707,7 @@ func _on_exam_summary_continue() -> void:
 			if achievement_toast != null:
 				achievement_toast.show_achievements_by_ids([_pending_exam_achievement])
 		_check_and_unlock_achievements({"event": "exam_passed", "perfect": _pending_exam_perfect})
+		AudioManager.play_sfx("res://assets/audio/sfx/sfx_correct.wav")
 		AudioManager.play_praise()
 		_set_status("Felicidades! Completaste el Valle Prehistorico (+%d monedas)." % _pending_exam_reward)
 	else:
@@ -707,6 +718,7 @@ func _on_exam_summary_continue() -> void:
 		)
 		active_p.current_tile = back_tile
 		_persist_active_player()
+		AudioManager.play_sfx("res://assets/audio/sfx/sfx_wrong.wav")
 		AudioManager.play_encouragement()
 		_set_status("Vuelve a intentarlo! Retrocedes a la casilla %d para practicar." % back_tile)
 

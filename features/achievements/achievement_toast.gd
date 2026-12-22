@@ -69,6 +69,7 @@ func _show_next() -> void:
 	var icon_path: String = str(next_entry.get("icon_path", "")).strip_edges()
 	if icon_rect != null and not icon_path.is_empty() and ResourceLoader.exists(icon_path):
 		icon_rect.texture = load(icon_path) as Texture2D
+	AudioManager.play_sfx("res://assets/audio/sfx/sfx_achievement.wav")
 
 
 func _clear_icon() -> void:
