@@ -1,0 +1,180 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://features/menu/main_menu.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://features/menu/profile_modal.tscn" id="3_profile"]
+[ext_resource type="PackedScene" path="res://features/menu/settings_modal.tscn" id="4_settings"]
+[ext_resource type="PackedScene" path="res://features/menu/practice_selector_modal.tscn" id="5_practice"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07451, 0.164706, 0.141176, 1)
+
+[node name="AccentGlow" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.11, 0.25, 0.2, 0.45)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 24
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+
+[node name="ProfileSummary" type="Label" parent="Margin/Layout/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.898039, 0.662745, 0.235294, 1)
+theme_override_font_sizes/font_size = 16
+text = "Perfil: Jugador  |  Monedas: 0  |  Nivel 1"
+
+[node name="VersionLabel" type="Label" parent="Margin/Layout/TopBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+text = "Fase 3 - Alpha"
+
+[node name="CenterCard" type="CenterContainer" parent="Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Card" type="PanelContainer" parent="Margin/Layout/CenterCard"]
+custom_minimum_size = Vector2(560, 460)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/CenterCard/Card"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Title" type="Label" parent="Margin/Layout/CenterCard/Card/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 54
+text = "NUMERA"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Margin/Layout/CenterCard/Card/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.898039, 0.662745, 0.235294, 1)
+theme_override_font_sizes/font_size = 18
+text = "Entrenamiento Matematico Adaptativo"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Margin/Layout/CenterCard/Card/VBox"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Jugar"
+
+[node name="ProfileButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Perfil Local"
+
+[node name="SettingsButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Ajustes"
+
+[node name="AlbumButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Album y Logros"
+
+[node name="QuitButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Salir"
+
+[node name="StatusLabel" type="Label" parent="Margin/Layout/CenterCard/Card/VBox"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="BottomBar" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+
+[node name="FingerprintLabel" type="Label" parent="Margin/Layout/BottomBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7, 0.78, 0.74, 1)
+theme_override_font_sizes/font_size = 13
+text = "Modo Offline"
+
+[node name="WorldHint" type="Label" parent="Margin/Layout/BottomBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7, 0.78, 0.74, 1)
+theme_override_font_sizes/font_size = 13
+text = "Valle Prehistorico - 2.5D Hibrido"
+
+[node name="Modals" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ProfileModal" parent="Modals" instance=ExtResource("3_profile")]
+visible = false
+layout_mode = 1
+
+[node name="SettingsModal" parent="Modals" instance=ExtResource("4_settings")]
+visible = false
+layout_mode = 1
+
+[node name="PracticeSelectorModal" parent="Modals" instance=ExtResource("5_practice")]
+visible = false
+layout_mode = 1

@@ -1,0 +1,166 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://features/menu/settings_modal.gd" id="2_script"]
+
+[node name="SettingsModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.07, 0.06, 0.78)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(580, 410)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 26
+text = "Ajustes"
+horizontal_alignment = 1
+
+[node name="AudioHeader" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.898039, 0.662745, 0.235294, 1)
+theme_override_font_sizes/font_size = 16
+text = "Audio (guardado localmente)"
+
+[node name="AudioGrid" type="GridContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="MasterLabel" type="Label" parent="Center/Card/VBox/AudioGrid"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+text = "General"
+
+[node name="MasterSlider" type="HSlider" parent="Center/Card/VBox/AudioGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MasterValue" type="Label" parent="Center/Card/VBox/AudioGrid"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+mouse_filter = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MusicLabel" type="Label" parent="Center/Card/VBox/AudioGrid"]
+layout_mode = 2
+mouse_filter = 2
+text = "Musica"
+
+[node name="MusicSlider" type="HSlider" parent="Center/Card/VBox/AudioGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.75
+
+[node name="MusicValue" type="Label" parent="Center/Card/VBox/AudioGrid"]
+layout_mode = 2
+mouse_filter = 2
+text = "75%"
+horizontal_alignment = 2
+
+[node name="VoiceLabel" type="Label" parent="Center/Card/VBox/AudioGrid"]
+layout_mode = 2
+mouse_filter = 2
+text = "Voz (Mia)"
+
+[node name="VoiceSlider" type="HSlider" parent="Center/Card/VBox/AudioGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="VoiceValue" type="Label" parent="Center/Card/VBox/AudioGrid"]
+layout_mode = 2
+mouse_filter = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxLabel" type="Label" parent="Center/Card/VBox/AudioGrid"]
+layout_mode = 2
+mouse_filter = 2
+text = "Efectos"
+
+[node name="SfxSlider" type="HSlider" parent="Center/Card/VBox/AudioGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="SfxValue" type="Label" parent="Center/Card/VBox/AudioGrid"]
+layout_mode = 2
+mouse_filter = 2
+text = "90%"
+horizontal_alignment = 2
+
+[node name="DisplayHeader" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.898039, 0.662745, 0.235294, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pantalla"
+
+[node name="DisplayRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="FullscreenCheck" type="CheckButton" parent="Center/Card/VBox/DisplayRow"]
+layout_mode = 2
+text = "Pantalla Completa"
+
+[node name="ResolutionOption" type="OptionButton" parent="Center/Card/VBox/DisplayRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Footer" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="CloseButton" type="Button" parent="Center/Card/VBox/Footer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Cerrar"

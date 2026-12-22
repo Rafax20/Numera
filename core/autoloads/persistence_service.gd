@@ -8,6 +8,7 @@ signal profile_loaded(profile: PlayerProfile)
 signal collections_updated
 
 const SAVES_DIR: String = "user://saves"
+const SESSION_CFG_PATH: String = "user://config_session.cfg"
 
 
 func get_profile_path(profile_id: String) -> String:
@@ -89,6 +90,57 @@ func record_attempt(profile: PlayerProfile, attempt: AttemptRecord) -> Error:
 		return ERR_INVALID_PARAMETER
 	profile.append_attempt(attempt)
 	return save_profile(profile)
+
+
+func list_profiles() -> Array[Dictionary]:
+	var profiles: Array[Dictionary] = []
+	var abs_dir: String = ProjectSettings.globalize_path(SAVES_DIR)
+	if DirAccess.dir_exists_absolute(abs_dir):
+		var dir: DirAccess = DirAccess.open(SAVES_DIR)
+		if dir != null:
+			dir.list_dir_begin()
+			var file_name: String = dir.get_next()
+			while not file_name.is_empty():
+				if not dir.current_is_dir() and file_name.ends_with(".json") and not file_name.begins_with("_smoke"):
+					var data: Dictionary = JsonStorageService.load_json_with_fallback(SAVES_DIR.path_join(file_name))
+					if not data.is_empty():
+						profiles.append({
+							"profile_id": str(data.get("profile_id", file_name.get_basename())),
+							"display_name": str(data.get("display_name", "Jugador")),
+							"coins": int(data.get("coins", 0)),
+							"active_band_id": str(data.get("active_band_id", "band_1")),
+						})
+				file_name = dir.get_next()
+			dir.list_dir_end()
+	if profiles.is_empty():
+		profiles.append({
+			"profile_id": "default",
+			"display_name": "Jugador",
+			"coins": 0,
+			"active_band_id": "band_1",
+		})
+	profiles.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return str(a.get("display_name", "")).to_lower() < str(b.get("display_name", "")).to_lower()
+	)
+	return profiles
+
+
+func save_last_profile_id(profile_id: String, cfg_path: String = SESSION_CFG_PATH) -> Error:
+	var cfg := ConfigFile.new()
+	var clean_id: String = profile_id.strip_edges().to_lower()
+	if clean_id.is_empty():
+		clean_id = "default"
+	cfg.set_value("session", "last_profile_id", clean_id)
+	return cfg.save(cfg_path)
+
+
+func load_last_profile_id(cfg_path: String = SESSION_CFG_PATH) -> String:
+	var cfg := ConfigFile.new()
+	if cfg.load(cfg_path) == OK:
+		var raw_id: String = str(cfg.get_value("session", "last_profile_id", "default")).strip_edges().to_lower()
+		if not raw_id.is_empty():
+			return raw_id
+	return "default"
 
 
 func sync_if_enabled() -> void:

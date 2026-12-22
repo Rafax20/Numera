@@ -4,9 +4,9 @@
 > Referencia maestra: [RECETA_DESARROLLO.md](RECETA_DESARROLLO.md) | Reglas para IA: [AGENTS.md](AGENTS.md)
 
 ## Estado actual
-- **Fase activa:** `Fase 3 — Menú Principal, Perfiles, Ajustes y Selector de Bandas/Temas`
-- **Estado general:** Fases 0, 1 y 2 completadas y verificadas en Godot 4.8-stable headless CLI (`33 PASS, 0 FAIL`: 102 preguntas originales validadas matemáticamente, aislamiento por bandas, generador determinístico por semilla + huella SHA-256 y motor adaptativo). Lista para iniciar Fase 3.
-- **Última actualización:** 2026-12-21
+- **Fase activa:** `Fase 4 — Tablero Interactivo 2.5D Data-Driven y Examen Final`
+- **Estado general:** Fases 0, 1, 2 y 3 completadas y verificadas en Godot 4.8-stable headless CLI (`37 PASS, 0 FAIL`: Menú Principal, Perfiles Locales, Ajustes de Audio/Pantalla, Selector de Bandas/Temas con Prueba Diagnóstica de Prerrequisitos y escena puente). Lista para iniciar Fase 4.
+- **Última actualización:** 2026-12-22
 - **Versión activa de Godot:** Godot 4.8-stable (rama Godot 4.x estable, actualizable de forma continua según ADR-003)
 
 ---
@@ -31,8 +31,8 @@
 - [x] **Fase 0 — Identidad, Diseño y Setup Limpio** *(Completada: ficha cerrada con `Numera`, `Mia`, álbum de dinosaurios y fósiles, 2.5D Híbrido, esqueleto Godot 4.x y primer commit limpio)*
 - [x] **Fase 1 — Núcleo Arquitectónico y Navegación** *(Completada y verificada por CLI headless en Godot 4.8-stable: 0 errores de arranque y smoke tests PASS)*
 - [x] **Fase 2 — Currículo v1 y Motor Adaptativo** *(Completada y verificada por CLI headless en Godot 4.8-stable: 102 preguntas originales exactas en `band_1`/`band_4`, `QuestionGenerator` determinístico, huella SHA-256 y `33 PASS, 0 FAIL`)*
-- [ ] **Fase 3 — Menú Principal, Perfiles, Ajustes y Selector de Bandas/Temas** *(Siguiente)*
-- [ ] **Fase 4 — Tablero Interactivo 2.5D Data-Driven y Examen Final**
+- [x] **Fase 3 — Menú Principal, Perfiles, Ajustes y Selector de Bandas/Temas** *(Completada y verificada por CLI headless en Godot 4.8-stable: `main_menu.tscn`, modales de perfil/ajustes/selector con diagnóstico, `board_placeholder.tscn` y `37 PASS, 0 FAIL`)*
+- [ ] **Fase 4 — Tablero Interactivo 2.5D Data-Driven y Examen Final** *(Siguiente)*
 - [ ] **Fase 5 — Framework `MinigameBase` y los 7 Minijuegos**
 - [ ] **Fase 6 — Metajuego: Monedas, Álbum Lazy-Loaded y Logros**
 - [ ] **Fase 7 — Módulos Pedagógicos Avanzados**

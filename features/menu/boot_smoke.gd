@@ -43,6 +43,7 @@ func _on_run_tests_pressed() -> void:
 		{"name": "Phase 1 Smoke", "report": TestPhase1Smoke.run_all(AudioManager, PersistenceService)},
 		{"name": "Phase 2 ContentRepository", "report": TestContentRepository.run_all()},
 		{"name": "Phase 2 AdaptiveEngine", "report": TestAdaptiveEngine.run_all()},
+		{"name": "Phase 3 Menu", "report": TestPhase3Menu.run_all()},
 	]
 	var lines: Array[String] = []
 	var total_passed: int = 0

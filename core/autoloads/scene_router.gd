@@ -5,7 +5,7 @@ extends Node
 signal scene_change_requested(target_path: String)
 
 const LOADING_SCENE_PATH: String = "res://ui/components/loading_screen.tscn"
-const DEFAULT_FALLBACK_SCENE: String = "res://features/menu/boot_smoke.tscn"
+const DEFAULT_FALLBACK_SCENE: String = "res://features/menu/main_menu.tscn"
 
 var _target_scene_path: String = ""
 var _load_progress: Array = []
