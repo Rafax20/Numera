@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://features/menu/profile_modal.tscn" id="3_profile"]
 [ext_resource type="PackedScene" path="res://features/menu/settings_modal.tscn" id="4_settings"]
 [ext_resource type="PackedScene" path="res://features/menu/practice_selector_modal.tscn" id="5_practice"]
+[ext_resource type="PackedScene" path="res://features/menu/party_lobby_modal.tscn" id="6_party"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -106,11 +107,23 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 12
 
-[node name="PlayButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons"]
+[node name="PlayRow" type="HBoxContainer" parent="Margin/Layout/CenterCard/Card/VBox/Buttons"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons/PlayRow"]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 22
 text = "Jugar"
+
+[node name="PartyButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons/PlayRow"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Modo Fiesta (2-4)"
 
 [node name="ProfileButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons"]
 custom_minimum_size = Vector2(0, 46)
@@ -192,5 +205,9 @@ visible = false
 layout_mode = 1
 
 [node name="PracticeSelectorModal" parent="Modals" instance=ExtResource("5_practice")]
+visible = false
+layout_mode = 1
+
+[node name="PartyLobbyModal" parent="Modals" instance=ExtResource("6_party")]
 visible = false
 layout_mode = 1

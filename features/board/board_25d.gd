@@ -10,6 +10,7 @@ enum TurnState {
 	CHALLENGE,
 	EXAM_SUMMARY,
 	TUTORIAL,
+	PARTY_PODIUM,
 }
 
 const MAIN_MENU_SCENE: String = "res://features/menu/main_menu.tscn"
@@ -41,6 +42,7 @@ const TILE_COLOR_FINISH: Color = Color(0.98, 0.84, 0.28, 1.0)
 @onready var exam_summary_modal: ExamSummaryModal = $HUDLayer/Root/ExamSummaryModal
 @onready var tutorial_overlay: BoardTutorialOverlay = $HUDLayer/Root/BoardTutorialOverlay
 @onready var achievement_toast: AchievementToast = $HUDLayer/Root/AchievementToast
+@onready var party_podium_modal: PartyPodiumModal = $HUDLayer/Root/PartyPodiumModal
 
 var players: Array[BoardPlayerState] = []
 var active_player_index: int = 0
@@ -57,6 +59,11 @@ var _pending_exam_passed: bool = false
 var _pending_exam_perfect: bool = false
 var _pending_exam_reward: int = 0
 var _pending_exam_achievement: int = 0
+var _is_party_mode: bool = false
+var _party_round: int = 1
+var _party_total_rounds: int = 5
+var _party_match_seed: int = 0
+var _party_stats: Dictionary = {}
 
 
 func _ready() -> void:
@@ -109,6 +116,21 @@ func _load_curriculum_and_board() -> void:
 
 func _init_players() -> void:
 	players.clear()
+	_party_stats.clear()
+	_is_party_mode = SessionManager.is_party_mode()
+	if _is_party_mode:
+		var cfg: Dictionary = SessionManager.active_party_config
+		players = PartyMatchService.build_board_players(cfg)
+		_party_total_rounds = clampi(int(cfg.get("total_rounds", 5)), 3, 20)
+		_party_match_seed = int(cfg.get("match_seed", 202612))
+		_party_round = 1
+		for ps: BoardPlayerState in players:
+			_party_stats[ps.player_id] = {"points": 0, "turns": 0, "wins": 0, "total_time": 0.0}
+		active_player_index = 0
+		if not players.is_empty():
+			_ensure_band_loaded(players[0].band_id)
+		return
+
 	var profile: PlayerProfile = SessionManager.current_profile
 	if profile == null:
 		profile = PlayerProfile.create_default("default", "Jugador")
@@ -119,6 +141,18 @@ func _init_players() -> void:
 		p_state.previous_tile = clampi(p_state.previous_tile, 0, max_t)
 	players.append(p_state)
 	active_player_index = 0
+
+
+func _ensure_band_loaded(band_id: String) -> void:
+	if ContentRepository == null:
+		return
+	if ContentRepository.get_bands().is_empty():
+		ContentRepository.load_bands_catalog()
+	var band: BandDefinition = ContentRepository.get_band(band_id)
+	if band != null:
+		if ContentRepository.get_active_band_id() != band.band_id:
+			ContentRepository.load_band(band.band_id)
+		AdaptiveEngine.configure_for_band(band)
 
 
 func _connect_signals() -> void:
@@ -134,6 +168,9 @@ func _connect_signals() -> void:
 		exam_summary_modal.continue_pressed.connect(_on_exam_summary_continue)
 	if tutorial_overlay != null:
 		tutorial_overlay.tutorial_completed.connect(_on_tutorial_completed)
+	if party_podium_modal != null:
+		party_podium_modal.rematch_pressed.connect(_on_party_rematch)
+		party_podium_modal.menu_pressed.connect(_on_party_exit_to_menu)
 
 
 func _build_tile_markers() -> void:
@@ -222,6 +259,15 @@ func _spawn_player_tokens() -> void:
 
 		var token: Node3D = _build_token_mesh(p_state.token_color)
 		token.name = "Token_" + p_state.player_id
+		if players.size() > 1:
+			var p_idx: int = players.find(p_state)
+			var offsets: Array[Vector3] = [
+				Vector3(-0.38, 0.0, -0.32),
+				Vector3(0.38, 0.0, -0.32),
+				Vector3(-0.38, 0.0, 0.32),
+				Vector3(0.38, 0.0, 0.32),
+			]
+			token.position = offsets[p_idx % offsets.size()]
 		pf.add_child(token)
 
 		p_state.token_node = token
@@ -315,6 +361,11 @@ func _position_camera_immediate() -> void:
 func _handle_resume_or_tutorial() -> void:
 	var active_p: BoardPlayerState = get_active_player()
 	if active_p == null:
+		return
+	if _is_party_mode:
+		_state = TurnState.IDLE
+		_set_status("Modo Fiesta - Ronda %d / %d: turno de %s (%s)." % [_party_round, _party_total_rounds, active_p.display_name, active_p.band_id])
+		_update_roll_button()
 		return
 	if active_p.in_final_exam:
 		_set_status("Retomando Examen Final del Valle...")
@@ -420,7 +471,7 @@ func _tween_player_to_tile(p_state: BoardPlayerState, tile_index: int, open_chal
 	if pf == null or _board == null:
 		if open_challenge_after:
 			_open_challenge_for_tile(tile_index)
-		else:
+		elif _state != TurnState.PARTY_PODIUM:
 			_state = TurnState.IDLE
 			_update_roll_button()
 		return
@@ -434,7 +485,7 @@ func _tween_player_to_tile(p_state: BoardPlayerState, tile_index: int, open_chal
 		_position_dice_near_player(p_state)
 		if open_challenge_after:
 			_open_challenge_for_tile(tile_index)
-		else:
+		elif _state != TurnState.PARTY_PODIUM:
 			_state = TurnState.IDLE
 			_update_roll_button()
 	)
@@ -450,6 +501,8 @@ func _get_active_topic_ids(p_state: BoardPlayerState) -> Array[String]:
 
 func _next_seed() -> int:
 	_seed_counter += 1
+	if _is_party_mode:
+		return _party_match_seed + _party_round * 1009
 	return int(Time.get_unix_time_from_system()) + _seed_counter * 97
 
 
@@ -465,6 +518,7 @@ func _open_challenge_for_tile(tile_index: int) -> void:
 
 	_state = TurnState.CHALLENGE
 	_update_roll_button()
+	_ensure_band_loaded(active_p.band_id)
 	var tile_data: Dictionary = _board.get_tile(tile_index, active_p.took_shortcut)
 	var tile_type: String = str(tile_data.get("type", "challenge"))
 	var tile_name: String = str(tile_data.get("label", "Casilla %d" % tile_index))
@@ -597,7 +651,11 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 
 	for attempt: AttemptRecord in result.attempts:
 		active_p.difficulty = AdaptiveEngine.evaluate_attempt(active_p.difficulty, attempt)
-		PersistenceService.record_attempt(SessionManager.current_profile, attempt)
+		if not _is_party_mode:
+			PersistenceService.record_attempt(SessionManager.current_profile, attempt)
+
+	if _is_party_mode and _active_challenge_kind != "final_exam":
+		_record_party_turn_stats(active_p, result)
 
 	if _active_challenge_kind == "final_exam":
 		active_p.exam_correct += result.hits
@@ -639,8 +697,11 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 			_persist_active_player()
 			_check_and_unlock_achievements({"event": "shortcut_unlocked"})
 			_refresh_hud()
-			_state = TurnState.IDLE
-			_update_roll_button()
+			if _is_party_mode:
+				_advance_party_turn_or_finish("")
+			else:
+				_state = TurnState.IDLE
+				_update_roll_button()
 		else:
 			active_p.took_shortcut = false
 			var rollback_branch: int = BoardLogicService.compute_rollback_tile(
@@ -655,6 +716,8 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 			_persist_active_player()
 			_refresh_hud()
 			_tween_player_to_tile(active_p, rollback_branch, false)
+			if _is_party_mode:
+				_advance_party_turn_or_finish("")
 		return
 
 	# Casilla normal
@@ -666,8 +729,11 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 		_persist_active_player()
 		_check_and_unlock_achievements({})
 		_refresh_hud()
-		_state = TurnState.IDLE
-		_update_roll_button()
+		if _is_party_mode:
+			_advance_party_turn_or_finish("")
+		else:
+			_state = TurnState.IDLE
+			_update_roll_button()
 	else:
 		var rollback_tile: int = BoardLogicService.compute_rollback_tile(
 			active_p.current_tile,
@@ -681,6 +747,8 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 		_persist_active_player()
 		_refresh_hud()
 		_tween_player_to_tile(active_p, rollback_tile, false)
+		if _is_party_mode:
+			_advance_party_turn_or_finish("")
 
 
 func _on_exam_summary_continue() -> void:
@@ -724,11 +792,75 @@ func _on_exam_summary_continue() -> void:
 
 	_snap_player_to_tile(active_p)
 	_refresh_hud()
+	if _is_party_mode:
+		if _pending_exam_passed:
+			_advance_party_turn_or_finish("%s supero el Arco del Valle!" % active_p.display_name)
+		else:
+			_advance_party_turn_or_finish("")
+		return
 	_state = TurnState.IDLE
 	_update_roll_button()
 
 
+func _record_party_turn_stats(p_state: BoardPlayerState, result: MinigameResult) -> void:
+	var score: Dictionary = PartyMatchService.score_turn_result(result)
+	var st: Dictionary = _party_stats.get(p_state.player_id, {"points": 0, "turns": 0, "wins": 0, "total_time": 0.0}) as Dictionary
+	st["points"] = int(st.get("points", 0)) + int(score.get("points_earned", 0))
+	st["turns"] = int(st.get("turns", 0)) + 1
+	st["wins"] = int(st.get("wins", 0)) + (1 if result.won else 0)
+	st["total_time"] = float(st.get("total_time", 0.0)) + maxf(0.1, result.elapsed_sec)
+	_party_stats[p_state.player_id] = st
+
+
+func _advance_party_turn_or_finish(win_reason: String) -> void:
+	var finish_reason: String = win_reason
+	if finish_reason.is_empty():
+		var next_idx: int = active_player_index + 1
+		if next_idx >= players.size():
+			if _party_round >= _party_total_rounds:
+				finish_reason = "Completadas las %d rondas del Modo Fiesta!" % _party_total_rounds
+			else:
+				_party_round += 1
+				active_player_index = 0
+		else:
+			active_player_index = next_idx
+
+	if not finish_reason.is_empty():
+		_state = TurnState.PARTY_PODIUM
+		_update_roll_button()
+		var standings: Array[Dictionary] = PartyMatchService.compute_standings(players, _party_stats)
+		if not standings.is_empty() and SessionManager.current_profile != null:
+			SessionManager.current_profile.coins += int(standings[0].get("bonus_coins", 0))
+			PersistenceService.save_profile(SessionManager.current_profile)
+		AudioManager.play_sfx("res://assets/audio/sfx/sfx_achievement.wav")
+		if party_podium_modal != null:
+			party_podium_modal.show_podium(standings, finish_reason)
+		return
+
+	var next_p: BoardPlayerState = get_active_player()
+	if next_p != null:
+		_ensure_band_loaded(next_p.band_id)
+		_set_status("Ronda %d / %d - Turno de %s (%s). Pulsa 'Lanzar Dado'!" % [_party_round, _party_total_rounds, next_p.display_name, next_p.band_id])
+	_refresh_hud()
+	_state = TurnState.IDLE
+	_update_roll_button()
+
+
+func _on_party_rematch() -> void:
+	if _is_party_mode:
+		SessionManager.active_party_config["match_seed"] = absi(int(Time.get_unix_time_from_system()) * 17 + 1337)
+	SceneRouter.change_scene("res://features/board/board_25d.tscn", true)
+
+
+func _on_party_exit_to_menu() -> void:
+	_clear_active_minigame()
+	SessionManager.clear_party_session()
+	SceneRouter.change_scene(MAIN_MENU_SCENE, true)
+
+
 func _persist_active_player() -> void:
+	if _is_party_mode:
+		return
 	var active_p: BoardPlayerState = get_active_player()
 	if active_p == null:
 		return
@@ -737,6 +869,8 @@ func _persist_active_player() -> void:
 
 
 func _check_and_unlock_achievements(event_info: Dictionary = {}) -> void:
+	if _is_party_mode:
+		return
 	var total_collectibles: int = MetagameCatalogService.load_collectibles().size()
 	var candidates: Array[int] = AchievementService.evaluate_unlocks(
 		SessionManager.current_profile,
@@ -757,7 +891,10 @@ func _refresh_hud() -> void:
 		return
 	var max_tile: int = _board.get_max_tile(active_p.took_shortcut)
 	if player_label != null:
-		player_label.text = active_p.display_name
+		if _is_party_mode:
+			player_label.text = "%s (R%d/%d)" % [active_p.display_name, _party_round, _party_total_rounds]
+		else:
+			player_label.text = active_p.display_name
 	if tile_label != null:
 		tile_label.text = "Casilla %d / %d" % [active_p.current_tile, max_tile]
 	if coins_label != null:

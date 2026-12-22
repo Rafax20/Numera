@@ -9,7 +9,8 @@ const TUTORIALS_SCENE_PATH: String = "res://features/tutorials/tutorials_scene.t
 const TEACHER_PANEL_SCENE_PATH: String = "res://features/teacher_panel/teacher_panel.tscn"
 
 @onready var profile_summary: Label = $Margin/Layout/TopBar/ProfileSummary
-@onready var play_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/PlayButton
+@onready var play_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/PlayRow/PlayButton
+@onready var party_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/PlayRow/PartyButton
 @onready var profile_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/ProfileButton
 @onready var settings_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/SettingsButton
 @onready var album_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/AlbumButton
@@ -22,6 +23,7 @@ const TEACHER_PANEL_SCENE_PATH: String = "res://features/teacher_panel/teacher_p
 @onready var profile_modal: ProfileModal = $Modals/ProfileModal
 @onready var settings_modal: SettingsModal = $Modals/SettingsModal
 @onready var practice_modal: PracticeSelectorModal = $Modals/PracticeSelectorModal
+@onready var party_modal: PartyLobbyModal = $Modals/PartyLobbyModal
 
 
 func _ready() -> void:
@@ -47,6 +49,8 @@ func _ready() -> void:
 func _connect_signals() -> void:
 	if play_button != null:
 		play_button.pressed.connect(_on_play_pressed)
+	if party_button != null:
+		party_button.pressed.connect(_on_party_pressed)
 	if profile_button != null:
 		profile_button.pressed.connect(_on_profile_pressed)
 	if settings_button != null:
@@ -64,6 +68,8 @@ func _connect_signals() -> void:
 		profile_modal.profile_selected.connect(_on_profile_selected)
 	if practice_modal != null:
 		practice_modal.selection_confirmed.connect(_on_selection_confirmed)
+	if party_modal != null:
+		party_modal.party_confirmed.connect(_on_party_confirmed)
 
 
 func _refresh_summary() -> void:
@@ -87,6 +93,13 @@ func _on_play_pressed() -> void:
 		status_label.text = ""
 	if practice_modal != null:
 		practice_modal.show_modal()
+
+
+func _on_party_pressed() -> void:
+	if status_label != null:
+		status_label.text = ""
+	if party_modal != null:
+		party_modal.show_modal()
 
 
 func _on_profile_pressed() -> void:
@@ -132,6 +145,7 @@ func _on_profile_selected(_profile: PlayerProfile) -> void:
 
 
 func _on_selection_confirmed(band_id: String, topic_id: String, mode: String) -> void:
+	SessionManager.clear_party_session()
 	ContentRepository.load_band(band_id)
 	var band: BandDefinition = ContentRepository.get_band(band_id)
 	if band != null:
@@ -140,4 +154,9 @@ func _on_selection_confirmed(band_id: String, topic_id: String, mode: String) ->
 	PersistenceService.save_profile(SessionManager.current_profile)
 	PersistenceService.save_last_profile_id(SessionManager.current_profile.profile_id)
 	_refresh_summary()
+	SceneRouter.change_scene(BOARD_SCENE_PATH, true)
+
+
+func _on_party_confirmed(config: Dictionary) -> void:
+	SessionManager.start_party_session(config)
 	SceneRouter.change_scene(BOARD_SCENE_PATH, true)

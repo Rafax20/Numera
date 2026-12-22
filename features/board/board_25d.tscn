@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://features/board/exam_summary_modal.tscn" id="5_exam_scene"]
 [ext_resource type="PackedScene" path="res://features/board/board_tutorial_overlay.tscn" id="6_tutorial_scene"]
 [ext_resource type="PackedScene" path="res://features/achievements/achievement_toast.tscn" id="7_toast_scene"]
+[ext_resource type="PackedScene" path="res://features/board/party_podium_modal.tscn" id="8_podium_scene"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_valley"]
 sky_top_color = Color(0.28, 0.56, 0.72, 1)
@@ -375,5 +376,9 @@ visible = false
 layout_mode = 1
 
 [node name="AchievementToast" parent="HUDLayer/Root" instance=ExtResource("7_toast_scene")]
+visible = false
+layout_mode = 1
+
+[node name="PartyPodiumModal" parent="HUDLayer/Root" instance=ExtResource("8_podium_scene")]
 visible = false
 layout_mode = 1

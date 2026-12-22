@@ -49,6 +49,7 @@ func _on_run_tests_pressed() -> void:
 		{"name": "Phase 6 Metagame", "report": TestPhase6Metagame.run_all()},
 		{"name": "Phase 7 Pedagogy", "report": TestPhase7Pedagogy.run_all()},
 		{"name": "Phase 8 E2E", "report": TestPhase8E2E.run_all()},
+		{"name": "Phase 8B Party", "report": TestPhase8BParty.run_all()},
 	]
 	var lines: Array[String] = []
 	var total_passed: int = 0
