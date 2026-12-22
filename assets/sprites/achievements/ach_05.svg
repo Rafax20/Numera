@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <circle cx="64" cy="64" r="56" fill="#1f3e32" stroke="#7de0a8" stroke-width="8"/>
+  <circle cx='64' cy='64' r='28' fill='#7de0a8'/><text x='64' y='76' font-family='sans-serif' font-size='34' font-weight='bold' fill='#1f3e32' text-anchor='middle'>6</text>
+</svg>

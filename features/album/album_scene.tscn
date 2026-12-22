@@ -1,0 +1,138 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://features/album/album_scene.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://features/achievements/achievements_panel.tscn" id="3_ach_panel"]
+[ext_resource type="PackedScene" path="res://features/album/pack_opening_modal.tscn" id="4_pack_modal"]
+[ext_resource type="PackedScene" path="res://features/achievements/achievement_toast.tscn" id="5_toast"]
+
+[node name="AlbumScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.075, 0.165, 0.141, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="PanelContainer" parent="Margin/Layout"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Margin/Layout/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin/Layout/TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SummaryLabel" type="Label" parent="Margin/Layout/TopBar/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 16
+text = "Jugador | Monedas: 0 | Album: 0 / 24 | Logros: 0 / 8"
+
+[node name="AlbumTabButton" type="Button" parent="Margin/Layout/TopBar/Margin/Row"]
+custom_minimum_size = Vector2(110, 40)
+layout_mode = 2
+text = "Album"
+
+[node name="AchievementsTabButton" type="Button" parent="Margin/Layout/TopBar/Margin/Row"]
+custom_minimum_size = Vector2(110, 40)
+layout_mode = 2
+text = "Logros"
+
+[node name="BackButton" type="Button" parent="Margin/Layout/TopBar/Margin/Row"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+text = "Volver al Menu"
+
+[node name="AlbumContent" type="VBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="ControlsRow" type="HBoxContainer" parent="Margin/Layout/AlbumContent"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PrevPageButton" type="Button" parent="Margin/Layout/AlbumContent/ControlsRow"]
+custom_minimum_size = Vector2(120, 42)
+layout_mode = 2
+text = "Anterior"
+
+[node name="PageLabel" type="Label" parent="Margin/Layout/AlbumContent/ControlsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Pagina 1 / 4 - Herbivoros del Valle"
+horizontal_alignment = 1
+
+[node name="NextPageButton" type="Button" parent="Margin/Layout/AlbumContent/ControlsRow"]
+custom_minimum_size = Vector2(120, 42)
+layout_mode = 2
+text = "Siguiente"
+
+[node name="BuyPackButton" type="Button" parent="Margin/Layout/AlbumContent/ControlsRow"]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+text = "Comprar Sobre (20 monedas)"
+
+[node name="CardsGrid" type="GridContainer" parent="Margin/Layout/AlbumContent"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 3
+
+[node name="StatusLabel" type="Label" parent="Margin/Layout/AlbumContent"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.88, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+text = "Gana monedas jugando en el Valle Prehistorico y abre sobres para descubrir las 24 laminas."
+horizontal_alignment = 1
+
+[node name="AchievementsPanel" parent="Margin/Layout" instance=ExtResource("3_ach_panel")]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PackOpeningModal" parent="." instance=ExtResource("4_pack_modal")]
+visible = false
+layout_mode = 1
+
+[node name="AchievementToast" parent="." instance=ExtResource("5_toast")]
+visible = false
+layout_mode = 1

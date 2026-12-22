@@ -4,6 +4,7 @@ extends Control
 ## Menu principal offline-first de Numera (sin login obligatorio ni etiquetas de primaria).
 
 const BOARD_SCENE_PATH: String = "res://features/board/board_25d.tscn"
+const ALBUM_SCENE_PATH: String = "res://features/album/album_scene.tscn"
 
 @onready var profile_summary: Label = $Margin/Layout/TopBar/ProfileSummary
 @onready var play_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/PlayButton
@@ -96,7 +97,8 @@ func _on_settings_pressed() -> void:
 
 func _on_album_pressed() -> void:
 	if status_label != null:
-		status_label.text = "El album de dinosaurios y fosiles se habilita en la Fase 6."
+		status_label.text = ""
+	SceneRouter.change_scene(ALBUM_SCENE_PATH, true)
 
 
 func _on_quit_pressed() -> void:

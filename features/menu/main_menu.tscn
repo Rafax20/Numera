@@ -70,7 +70,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.75, 0.82, 0.78, 1)
 theme_override_font_sizes/font_size = 14
-text = "Fase 3 - Alpha"
+text = "Numera - Offline"
 
 [node name="CenterCard" type="CenterContainer" parent="Margin/Layout"]
 layout_mode = 2

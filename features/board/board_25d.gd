@@ -40,6 +40,7 @@ const TILE_COLOR_FINISH: Color = Color(0.98, 0.84, 0.28, 1.0)
 @onready var challenge_panel: ChallengePanel = $HUDLayer/Root/ChallengePanel
 @onready var exam_summary_modal: ExamSummaryModal = $HUDLayer/Root/ExamSummaryModal
 @onready var tutorial_overlay: BoardTutorialOverlay = $HUDLayer/Root/BoardTutorialOverlay
+@onready var achievement_toast: AchievementToast = $HUDLayer/Root/AchievementToast
 
 var players: Array[BoardPlayerState] = []
 var active_player_index: int = 0
@@ -53,6 +54,7 @@ var _seed_counter: int = 1
 var _path_follows: Dictionary = {}
 var _camera_offset: Vector3 = Vector3(0.0, 14.5, 13.0)
 var _pending_exam_passed: bool = false
+var _pending_exam_perfect: bool = false
 var _pending_exam_reward: int = 0
 var _pending_exam_achievement: int = 0
 
@@ -602,6 +604,7 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 			BoardLogicService.EXAM_TOTAL_QUESTIONS
 		)
 		_pending_exam_passed = bool(eval.get("passed", false))
+		_pending_exam_perfect = bool(eval.get("perfect", false))
 		_pending_exam_reward = int(eval.get("reward_coins", 0))
 		_pending_exam_achievement = int(eval.get("achievement_id", 0))
 		_state = TurnState.EXAM_SUMMARY
@@ -627,6 +630,7 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 			_set_status("Atajo desbloqueado! +%d monedas. Ahora tomas la ruta corta." % BoardLogicService.NORMAL_REWARD_COINS)
 			_snap_player_to_tile(active_p)
 			_persist_active_player()
+			_check_and_unlock_achievements({"event": "shortcut_unlocked"})
 			_refresh_hud()
 			_state = TurnState.IDLE
 			_update_roll_button()
@@ -651,6 +655,7 @@ func _on_challenge_finished(result: MinigameResult) -> void:
 		AudioManager.play_praise()
 		_set_status("Muy bien! Aseguras la casilla %d (+%d monedas)." % [active_p.current_tile, BoardLogicService.NORMAL_REWARD_COINS])
 		_persist_active_player()
+		_check_and_unlock_achievements({})
 		_refresh_hud()
 		_state = TurnState.IDLE
 		_update_roll_button()
@@ -689,6 +694,9 @@ func _on_exam_summary_continue() -> void:
 		_persist_active_player()
 		if _pending_exam_achievement > 0:
 			PersistenceService.unlock_achievement(SessionManager.current_profile, _pending_exam_achievement)
+			if achievement_toast != null:
+				achievement_toast.show_achievements_by_ids([_pending_exam_achievement])
+		_check_and_unlock_achievements({"event": "exam_passed", "perfect": _pending_exam_perfect})
 		AudioManager.play_praise()
 		_set_status("Felicidades! Completaste el Valle Prehistorico (+%d monedas)." % _pending_exam_reward)
 	else:
@@ -714,6 +722,21 @@ func _persist_active_player() -> void:
 		return
 	active_p.apply_to_profile(SessionManager.current_profile)
 	PersistenceService.save_profile(SessionManager.current_profile)
+
+
+func _check_and_unlock_achievements(event_info: Dictionary = {}) -> void:
+	var total_collectibles: int = MetagameCatalogService.load_collectibles().size()
+	var candidates: Array[int] = AchievementService.evaluate_unlocks(
+		SessionManager.current_profile,
+		total_collectibles,
+		event_info
+	)
+	var unlocked_now: Array[int] = []
+	for ach_id: int in candidates:
+		if PersistenceService.unlock_achievement(SessionManager.current_profile, ach_id):
+			unlocked_now.append(ach_id)
+	if not unlocked_now.is_empty() and achievement_toast != null:
+		achievement_toast.show_achievements_by_ids(unlocked_now)
 
 
 func _refresh_hud() -> void:

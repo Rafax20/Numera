@@ -1,0 +1,10 @@
+[
+  {"id": 1, "code": "valley_clear", "title": "Explorador del Valle", "description": "Supera el Examen Final y completa el Valle Prehistorico.", "icon_path": "res://assets/sprites/achievements/ach_01.svg", "steam_api_name": "ACH_VALLEY_CLEAR"},
+  {"id": 2, "code": "perfect_exam", "title": "Mente Exacta", "description": "Aprueba el Examen Final con puntuacion perfecta (5/5).", "icon_path": "res://assets/sprites/achievements/ach_02.svg", "steam_api_name": "ACH_PERFECT_EXAM"},
+  {"id": 3, "code": "shortcut_master", "title": "Atajo Desbloqueado", "description": "Supera el reto del Puente de Bifurcacion en la casilla 12.", "icon_path": "res://assets/sprites/achievements/ach_03.svg", "steam_api_name": "ACH_SHORTCUT_MASTER"},
+  {"id": 4, "code": "first_pack", "title": "Primer Descubrimiento", "description": "Abre tu primer sobre en el album de dinosaurios y fosiles.", "icon_path": "res://assets/sprites/achievements/ach_04.svg", "steam_api_name": "ACH_FIRST_PACK"},
+  {"id": 5, "code": "collector_6", "title": "Curador Inicial", "description": "Reune 6 laminas distintas en tu coleccion.", "icon_path": "res://assets/sprites/achievements/ach_05.svg", "steam_api_name": "ACH_COLLECTOR_6"},
+  {"id": 6, "code": "collector_12", "title": "Archivo del Valle", "description": "Reune 12 laminas distintas en tu coleccion.", "icon_path": "res://assets/sprites/achievements/ach_06.svg", "steam_api_name": "ACH_COLLECTOR_12"},
+  {"id": 7, "code": "album_complete", "title": "Maestro Paleontologo", "description": "Completa las 24 laminas del album de Numera.", "icon_path": "res://assets/sprites/achievements/ach_07.svg", "steam_api_name": "ACH_ALBUM_COMPLETE"},
+  {"id": 8, "code": "coin_saver", "title": "Tesoro de Ambar", "description": "Acumula 100 monedas o mas en tu perfil local.", "icon_path": "res://assets/sprites/achievements/ach_08.svg", "steam_api_name": "ACH_COIN_SAVER"}
+]

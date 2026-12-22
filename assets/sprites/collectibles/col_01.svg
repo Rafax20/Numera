@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect x="6" y="6" width="228" height="228" rx="22" fill="#1c4034" stroke="#c9b386" stroke-width="8"/>
+  <circle cx="120" cy="116" r="78" fill="#0d1e1a" opacity="0.45"/>
+  <ellipse cx='120' cy='112' rx='46' ry='64' transform='rotate(-20 120 112)' fill='#59b583'/><line x1='96' y1='172' x2='142' y2='58' stroke='#1c4034' stroke-width='6' stroke-linecap='round'/>
+  <rect x="28" y="190" width="184" height="30" rx="10" fill="#0d1e1a" opacity="0.72"/>
+  <text x="120" y="211" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f7f3e3" text-anchor="middle">COL-01</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect x="6" y="6" width="228" height="228" rx="22" fill="#3e2226" stroke="#5ce1c6" stroke-width="8"/>
+  <circle cx="120" cy="116" r="78" fill="#0d1e1a" opacity="0.45"/>
+  <path d='M70 68 Q120 38 170 68 L152 106 L138 172 L120 112 L102 172 L88 106 Z' fill='#d46a6a'/><circle cx='120' cy='82' r='12' fill='#f2c15f'/>
+  <rect x="28" y="190" width="184" height="30" rx="10" fill="#0d1e1a" opacity="0.72"/>
+  <text x="120" y="211" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f7f3e3" text-anchor="middle">COL-11</text>
+</svg>

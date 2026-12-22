@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect x="6" y="6" width="228" height="228" rx="22" fill="#4a3312" stroke="#ffd166" stroke-width="8"/>
+  <circle cx="120" cy="116" r="78" fill="#0d1e1a" opacity="0.45"/>
+  <polygon points='120,38 176,88 120,178 64,88' fill='#f5b841'/><polygon points='120,56 154,90 120,144 86,90' fill='#fff1a8'/>
+  <rect x="28" y="190" width="184" height="30" rx="10" fill="#0d1e1a" opacity="0.72"/>
+  <text x="120" y="211" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f7f3e3" text-anchor="middle">COL-24</text>
+</svg>

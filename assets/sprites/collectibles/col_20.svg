@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect x="6" y="6" width="228" height="228" rx="22" fill="#3d3124" stroke="#c9b386" stroke-width="8"/>
+  <circle cx="120" cy="116" r="78" fill="#0d1e1a" opacity="0.45"/>
+  <line x1='120' y1='174' x2='120' y2='54' stroke='#f0be59' stroke-width='7' stroke-linecap='round'/><ellipse cx='96' cy='88' rx='22' ry='9' transform='rotate(-28 96 88)' fill='#c4a36d'/><ellipse cx='144' cy='88' rx='22' ry='9' transform='rotate(28 144 88)' fill='#c4a36d'/><ellipse cx='92' cy='120' rx='26' ry='10' transform='rotate(-24 92 120)' fill='#c4a36d'/><ellipse cx='148' cy='120' rx='26' ry='10' transform='rotate(24 148 120)' fill='#c4a36d'/>
+  <rect x="28" y="190" width="184" height="30" rx="10" fill="#0d1e1a" opacity="0.72"/>
+  <text x="120" y="211" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f7f3e3" text-anchor="middle">COL-20</text>
+</svg>
