@@ -1,0 +1,258 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://features/teacher_panel/teacher_panel.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://features/teacher_panel/topic_chart.gd" id="3_chart"]
+
+[node name="TeacherPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.075, 0.165, 0.141, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 14
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopBar" type="PanelContainer" parent="Margin/Layout"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Margin/Layout/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin/Layout/TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Layout/TopBar/Margin/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 20
+text = "Progreso y Panel Docente"
+
+[node name="ProfileOption" type="OptionButton" parent="Margin/Layout/TopBar/Margin/Row"]
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BandOption" type="OptionButton" parent="Margin/Layout/TopBar/Margin/Row"]
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ExportButton" type="Button" parent="Margin/Layout/TopBar/Margin/Row"]
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+text = "Exportar CSV"
+
+[node name="BackButton" type="Button" parent="Margin/Layout/TopBar/Margin/Row"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+text = "Volver al Menu"
+
+[node name="KpiRow" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AttemptsCard" type="PanelContainer" parent="Margin/Layout/KpiRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/KpiRow/AttemptsCard"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/KpiRow/AttemptsCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+text = "INTENTOS"
+
+[node name="Value" type="Label" parent="Margin/Layout/KpiRow/AttemptsCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "0"
+
+[node name="AccuracyCard" type="PanelContainer" parent="Margin/Layout/KpiRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/KpiRow/AccuracyCard"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/KpiRow/AccuracyCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+text = "PRECISION"
+
+[node name="Value" type="Label" parent="Margin/Layout/KpiRow/AccuracyCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.92, 0.65, 1)
+theme_override_font_sizes/font_size = 26
+text = "0.0%"
+
+[node name="TimeCard" type="PanelContainer" parent="Margin/Layout/KpiRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/KpiRow/TimeCard"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/KpiRow/TimeCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+text = "TIEMPO PROM."
+
+[node name="Value" type="Label" parent="Margin/Layout/KpiRow/TimeCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 26
+text = "0.0s"
+
+[node name="MetaCard" type="PanelContainer" parent="Margin/Layout/KpiRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/KpiRow/MetaCard"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/KpiRow/MetaCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+text = "MONEDAS / ALBUM / LOGROS"
+
+[node name="Value" type="Label" parent="Margin/Layout/KpiRow/MetaCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "0 / 0 / 0"
+
+[node name="MidRow" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="ChartCard" type="PanelContainer" parent="Margin/Layout/MidRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/MidRow/ChartCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChartTitle" type="Label" parent="Margin/Layout/MidRow/ChartCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 17
+text = "Desempeno por Tema (Dinamico)"
+
+[node name="TopicChart" type="Control" parent="Margin/Layout/MidRow/ChartCard/VBox"]
+custom_minimum_size = Vector2(360, 180)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("3_chart")
+
+[node name="DiagCard" type="PanelContainer" parent="Margin/Layout/MidRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/MidRow/DiagCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DiagHeader" type="Label" parent="Margin/Layout/MidRow/DiagCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 17
+text = "Arbol de Diagnostico"
+
+[node name="DiagTitle" type="Label" parent="Margin/Layout/MidRow/DiagCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Sin registros"
+autowrap_mode = 2
+
+[node name="DiagLevel" type="Label" parent="Margin/Layout/MidRow/DiagCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Estado: NEUTRAL"
+
+[node name="DiagBody" type="Label" parent="Margin/Layout/MidRow/DiagCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Descripcion."
+autowrap_mode = 2
+
+[node name="DiagRec" type="Label" parent="Margin/Layout/MidRow/DiagCard/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Recomendacion."
+autowrap_mode = 2
+
+[node name="WeakLabel" type="Label" parent="Margin/Layout/MidRow/DiagCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Temas por reforzar: ninguno."
+autowrap_mode = 2
+
+[node name="TableCard" type="PanelContainer" parent="Margin/Layout"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/TableCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TableHeader" type="Label" parent="Margin/Layout/TableCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 15
+text = "Detalle por Tema"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Layout/TableCard/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TableList" type="VBoxContainer" parent="Margin/Layout/TableCard/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="StatusLabel" type="Label" parent="Margin/Layout"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.86, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "Panel local 100% offline. Los reportes CSV se guardan en user://reports/."

@@ -127,6 +127,22 @@ custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 text = "Album y Logros"
 
+[node name="SecondaryRow" type="HBoxContainer" parent="Margin/Layout/CenterCard/Card/VBox/Buttons"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TutorialsButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons/SecondaryRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Guias y Tutor"
+
+[node name="TeacherButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons/SecondaryRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Progreso y Panel"
+
 [node name="QuitButton" type="Button" parent="Margin/Layout/CenterCard/Card/VBox/Buttons"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2

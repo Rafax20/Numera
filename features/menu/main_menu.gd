@@ -5,12 +5,16 @@ extends Control
 
 const BOARD_SCENE_PATH: String = "res://features/board/board_25d.tscn"
 const ALBUM_SCENE_PATH: String = "res://features/album/album_scene.tscn"
+const TUTORIALS_SCENE_PATH: String = "res://features/tutorials/tutorials_scene.tscn"
+const TEACHER_PANEL_SCENE_PATH: String = "res://features/teacher_panel/teacher_panel.tscn"
 
 @onready var profile_summary: Label = $Margin/Layout/TopBar/ProfileSummary
 @onready var play_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/PlayButton
 @onready var profile_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/ProfileButton
 @onready var settings_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/SettingsButton
 @onready var album_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/AlbumButton
+@onready var tutorials_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/SecondaryRow/TutorialsButton
+@onready var teacher_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/SecondaryRow/TeacherButton
 @onready var quit_button: Button = $Margin/Layout/CenterCard/Card/VBox/Buttons/QuitButton
 @onready var status_label: Label = $Margin/Layout/CenterCard/Card/VBox/StatusLabel
 @onready var fingerprint_label: Label = $Margin/Layout/BottomBar/FingerprintLabel
@@ -49,6 +53,10 @@ func _connect_signals() -> void:
 		settings_button.pressed.connect(_on_settings_pressed)
 	if album_button != null:
 		album_button.pressed.connect(_on_album_pressed)
+	if tutorials_button != null:
+		tutorials_button.pressed.connect(_on_tutorials_pressed)
+	if teacher_button != null:
+		teacher_button.pressed.connect(_on_teacher_pressed)
 	if quit_button != null:
 		quit_button.pressed.connect(_on_quit_pressed)
 
@@ -99,6 +107,18 @@ func _on_album_pressed() -> void:
 	if status_label != null:
 		status_label.text = ""
 	SceneRouter.change_scene(ALBUM_SCENE_PATH, true)
+
+
+func _on_tutorials_pressed() -> void:
+	if status_label != null:
+		status_label.text = ""
+	SceneRouter.change_scene(TUTORIALS_SCENE_PATH, true)
+
+
+func _on_teacher_pressed() -> void:
+	if status_label != null:
+		status_label.text = ""
+	SceneRouter.change_scene(TEACHER_PANEL_SCENE_PATH, true)
 
 
 func _on_quit_pressed() -> void:

@@ -1,0 +1,164 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://features/tutorials/tutorials_scene.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/numera_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://features/tutor_ai/tutor_assistant_modal.tscn" id="3_tutor"]
+
+[node name="TutorialsScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.075, 0.165, 0.141, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="PanelContainer" parent="Margin/Layout"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Margin/Layout/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin/Layout/TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout/TopBar/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 22
+text = "Guias Interactivas y Tutor Mia"
+
+[node name="TutorButton" type="Button" parent="Margin/Layout/TopBar/Margin/Row"]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+text = "Abrir Tutor Mia"
+
+[node name="BackButton" type="Button" parent="Margin/Layout/TopBar/Margin/Row"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+text = "Volver al Menu"
+
+[node name="ContentRow" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Sidebar" type="PanelContainer" parent="Margin/Layout/ContentRow"]
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Layout/ContentRow/Sidebar"]
+layout_mode = 2
+
+[node name="TutorialsList" type="VBoxContainer" parent="Margin/Layout/ContentRow/Sidebar/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="DetailCard" type="PanelContainer" parent="Margin/Layout/ContentRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/ContentRow/DetailCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DetailTitle" type="Label" parent="Margin/Layout/ContentRow/DetailCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 24
+text = "Guia"
+autowrap_mode = 2
+
+[node name="DetailSummary" type="Label" parent="Margin/Layout/ContentRow/DetailCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.9, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "Resumen de la guia."
+autowrap_mode = 2
+
+[node name="StepsScroll" type="ScrollContainer" parent="Margin/Layout/ContentRow/DetailCard/VBox"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StepsBox" type="VBoxContainer" parent="Margin/Layout/ContentRow/DetailCard/VBox/StepsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="TipLabel" type="Label" parent="Margin/Layout/ContentRow/DetailCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 0.72, 1)
+theme_override_font_sizes/font_size = 15
+text = "Mia: Consejo."
+autowrap_mode = 2
+
+[node name="CheckCard" type="PanelContainer" parent="Margin/Layout/ContentRow/DetailCard/VBox"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Layout/ContentRow/DetailCard/VBox/CheckCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CheckTitle" type="Label" parent="Margin/Layout/ContentRow/DetailCard/VBox/CheckCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.77, 0.33, 1)
+theme_override_font_sizes/font_size = 15
+text = "Comprobacion Rapida (sin penalizacion)"
+
+[node name="CheckPrompt" type="Label" parent="Margin/Layout/ContentRow/DetailCard/VBox/CheckCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Pregunta"
+autowrap_mode = 2
+
+[node name="CheckOptions" type="GridContainer" parent="Margin/Layout/ContentRow/DetailCard/VBox/CheckCard/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="CheckFeedback" type="Label" parent="Margin/Layout/ContentRow/DetailCard/VBox/CheckCard/VBox"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = ""
+autowrap_mode = 2
+
+[node name="TutorAssistantModal" parent="." instance=ExtResource("3_tutor")]
+visible = false
+layout_mode = 1

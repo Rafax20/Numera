@@ -16,6 +16,7 @@ func _initialize() -> void:
 		{"name": "Phase 4 Board", "report": TestPhase4Board.run_all()},
 		{"name": "Phase 5 Minigames", "report": TestPhase5Minigames.run_all()},
 		{"name": "Phase 6 Metagame", "report": TestPhase6Metagame.run_all()},
+		{"name": "Phase 7 Pedagogy", "report": TestPhase7Pedagogy.run_all()},
 	]
 
 	for suite: Dictionary in suites:
